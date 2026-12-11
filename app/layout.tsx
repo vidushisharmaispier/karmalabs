@@ -37,7 +37,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className="min-h-dvh bg-paper font-sans text-ink">
+      <body className="min-h-dvh bg-paper font-sans text-ink" suppressHydrationWarning>
         <a
           href="#main"
           className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-[10px] border-2 border-ink bg-yellow px-4 py-2 text-sm font-bold text-ink shadow-nb-sm transition-transform focus:translate-y-0"
