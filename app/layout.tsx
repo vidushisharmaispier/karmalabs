@@ -1,0 +1,57 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource/archivo-black/400.css";
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/inter/wght-italic.css";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
+import { MotionProvider } from "@/components/motion/providers";
+import { SITE } from "@/lib/constants";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} — ${SITE.tagline}`,
+    template: `%s — ${SITE.name}`,
+  },
+  description: SITE.description,
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: `${SITE.name} — ${SITE.tagline}`,
+    description: SITE.description,
+    url: SITE.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} — ${SITE.tagline}`,
+    description: SITE.description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#F3EFE5",
+  colorScheme: "light",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body className="min-h-dvh bg-paper font-sans text-ink">
+        <a
+          href="#main"
+          className="fixed left-4 top-3 z-[60] -translate-y-20 rounded-[10px] border-2 border-ink bg-yellow px-4 py-2 text-sm font-bold text-ink shadow-nb-sm transition-transform focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <MotionProvider>
+          <Navbar />
+          <main id="main" className="overflow-x-clip">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}
