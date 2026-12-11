@@ -20,44 +20,112 @@ export function CategoryArt({ id, className }: { id: CategoryId; className?: str
 const INK = "#111315";
 
 function CommunityArt() {
-  const cx = 200;
-  const cy = 110;
-  const nodes = Array.from({ length: 12 }, (_, i) => {
-    const angle = (i / 12) * Math.PI * 2 + 0.2;
-    const r = i % 2 === 0 ? 150 : 112;
-    return { x: cx + Math.cos(angle) * r, y: cy + Math.sin(angle) * r * 0.55, i };
-  });
-  const linked = new Set([0, 3, 5, 8, 10]);
   return (
-    <svg viewBox="0 0 400 220" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-      {nodes.map((n) => (
-        <line
-          key={`l${n.i}`}
-          x1={cx}
-          y1={cy}
-          x2={n.x}
-          y2={n.y}
-          stroke={INK}
-          strokeWidth={linked.has(n.i) ? 2.5 : 1.5}
-          strokeDasharray={linked.has(n.i) ? undefined : "4 5"}
-          strokeOpacity={linked.has(n.i) ? 1 : 0.35}
-        />
-      ))}
-      {nodes.map((n) => (
-        <circle
-          key={n.i}
-          cx={n.x}
-          cy={n.y}
-          r={linked.has(n.i) ? 11 : 7}
-          fill={linked.has(n.i) ? "#D63D52" : "#FFFFFF"}
-          stroke={INK}
-          strokeWidth="2.5"
-        />
-      ))}
-      <rect x={cx - 26} y={cy - 26} width="52" height="52" rx="12" fill="#D63D52" stroke={INK} strokeWidth="3" />
-      <rect x={cx - 13} y={cy - 14} width="5" height="28" rx="1.5" fill={INK} />
-      <path d={`M${cx + 12} ${cy - 13} ${cx} ${cy}l12 13`} stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <circle cx={cx} cy={cy} r="5" fill="#FFD454" stroke={INK} strokeWidth="2.5" />
+    <svg
+      viewBox="70 30 680 295"
+      className="h-full w-full overflow-visible"
+      preserveAspectRatio="xMidYMid meet"
+    >
+      {/* Animated connection lines */}
+      <path
+        className="ca-wave"
+        d="M250 114 C310 55 382 69 442 112 M305 235 C360 258 380 220 418 225"
+        fill="none"
+        stroke="#ba7886"
+        strokeWidth="1.5"
+        opacity="0.28"
+      />
+
+      {/* Floating white dot */}
+      <g className="ca-spark">
+        <circle cx="419" cy="69" r="5" fill="#faf9f3" stroke="#161819" strokeWidth="2" />
+      </g>
+
+      {/* Floating yellow dot */}
+      <g className="ca-spark ca-spark2">
+        <circle cx="655" cy="259" r="7" fill="#ffd35c" stroke="#161819" strokeWidth="2" />
+      </g>
+
+      {/* Floating decorative symbols */}
+      <g className="ca-spark ca-spark2" stroke="#161819" strokeWidth="2" strokeLinecap="round">
+        <path d="M116 177v14 M109 184h14" opacity="0.65" />
+      </g>
+
+      <g className="ca-spark" stroke="#bd4359" strokeWidth="2" strokeLinecap="round">
+        <path d="M701 112v12 M695 118h12" />
+      </g>
+
+      {/* CARD 1: Reddit-style post */}
+      <g className="ca-appear">
+        <g className="ca-float ca-f1">
+          <g className="ca-cardface">
+            <rect x="177" y="76" width="185" height="92" rx="17" fill="#151718" />
+            <rect x="172" y="70" width="185" height="92" rx="16" fill="#fcfaf4" stroke="#151718" strokeWidth="3" />
+            <g className="ca-badge-pop">
+              <rect x="185" y="84" width="38" height="19" rx="6" fill="#df4057" stroke="#151718" strokeWidth="2" />
+              <path d="M195 97l5-8 5 8z" fill="#ffffff" />
+              <path d="M210 92h6" stroke="white" strokeWidth="3" strokeLinecap="round" />
+            </g>
+            <rect x="232" y="87" width="62" height="13" rx="7" fill="#f5ced5" stroke="#151718" strokeWidth="2" />
+            <rect x="186" y="115" width="150" height="7" rx="3.5" fill="#151718" />
+            <rect className="ca-line" x="186" y="129" width="119" height="6" rx="3" fill="#989996" />
+            <rect className="ca-line ca-line2" x="186" y="142" width="91" height="6" rx="3" fill="#b9bbb5" />
+          </g>
+        </g>
+      </g>
+
+      {/* CARD 2: Yellow conversation bubble */}
+      <g className="ca-appear ca-a2">
+        <g className="ca-float ca-f2">
+          <g className="ca-cardface">
+            <rect x="479" y="82" width="160" height="66" rx="16" fill="#151718" />
+            <path d="M505 138l-10 22 28-18" fill="#ffd65e" stroke="#151718" strokeWidth="3" strokeLinejoin="round" />
+            <rect x="474" y="77" width="160" height="66" rx="15" fill="#ffd65e" stroke="#151718" strokeWidth="3" />
+            <circle className="ca-status" cx="495" cy="97" r="8" fill="none" stroke="#df4057" strokeWidth="2" />
+            <circle cx="495" cy="97" r="7" fill="#df4057" stroke="#151718" strokeWidth="2" />
+            <rect x="510" y="94" width="61" height="7" rx="3.5" fill="#151718" />
+            <rect x="490" y="112" width="124" height="6" rx="3" fill="#806a27" />
+            <rect className="ca-line ca-line2" x="490" y="124" width="90" height="6" rx="3" fill="#ac8f36" />
+          </g>
+        </g>
+      </g>
+
+      {/* CARD 3: Small reply */}
+      <g className="ca-appear ca-a3">
+        <g className="ca-float ca-f3">
+          <g className="ca-cardface">
+            <rect x="198" y="206" width="156" height="59" rx="17" fill="#151718" />
+            <path d="M307 257l14 15 7-15" fill="#fcfaf4" stroke="#151718" strokeWidth="3" strokeLinejoin="round" />
+            <rect x="193" y="201" width="156" height="59" rx="16" fill="#fcfaf4" stroke="#151718" strokeWidth="3" />
+            <circle className="ca-status" cx="215" cy="229" r="8" fill="none" stroke="#69cfa6" strokeWidth="2" />
+            <circle cx="215" cy="229" r="8" fill="#7dd5ad" stroke="#151718" strokeWidth="2.5" />
+            <rect x="231" y="220" width="97" height="7" rx="3.5" fill="#151718" />
+            <rect className="ca-line" x="231" y="233" width="67" height="6" rx="3" fill="#a1a4a1" />
+          </g>
+        </g>
+      </g>
+
+      {/* CARD 4: Main conversation bubble */}
+      <g className="ca-appear ca-a4">
+        <g className="ca-float ca-f4">
+          <g className="ca-cardface">
+            <rect x="405" y="174" width="201" height="94" rx="17" fill="#151718" />
+            <path d="M433 255l-5 23 25-17" fill="#fcfaf4" stroke="#151718" strokeWidth="3" strokeLinejoin="round" />
+            <rect x="400" y="169" width="201" height="94" rx="16" fill="#fcfaf4" stroke="#151718" strokeWidth="3" />
+            <circle cx="422" cy="192" r="9" fill="#df4057" stroke="#151718" strokeWidth="2.5" />
+            <rect x="438" y="187" width="70" height="7" rx="3.5" fill="#151718" />
+            <g className="ca-badge-pop">
+              <rect x="538" y="184" width="46" height="16" rx="8" fill="#7dd5ad" stroke="#151718" strokeWidth="2" />
+              <path d="M555 192l4 4 8-8" stroke="#164d3a" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            </g>
+            <rect className="ca-line" x="417" y="211" width="165" height="6" rx="3" fill="#707471" />
+            <rect className="ca-line ca-line2" x="417" y="223" width="132" height="6" rx="3" fill="#a1a4a1" />
+            <circle className="ca-typing" cx="422" cy="245" r="3.6" fill="#df4057" />
+            <circle className="ca-typing ca-d2" cx="436" cy="245" r="3.6" fill="#df4057" />
+            <circle className="ca-typing ca-d3" cx="450" cy="245" r="3.6" fill="#df4057" />
+          </g>
+        </g>
+      </g>
     </svg>
   );
 }

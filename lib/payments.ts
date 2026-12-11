@@ -24,7 +24,7 @@ export const PAYMENT_LINKS: Record<string, string> = {
   "chrome-extension-installs/pro": "#PAYMENT_LINK_CHROME_PRO",
   "chrome-extension-installs/pro+addon": "#PAYMENT_LINK_CHROME_PRO_KEYWORDS",
 
-  // Reddit Comments & Replies
+  // Reddit Comments & Posts
   "reddit-comments-replies/posts": "#PAYMENT_LINK_REDDIT_POSTS",
   "reddit-comments-replies/comments": "#PAYMENT_LINK_REDDIT_COMMENTS",
 

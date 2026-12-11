@@ -5,9 +5,9 @@ import { HERO_TEXT, HeroActions, HeroSticker } from "./hero-parts";
 
 const PLATFORMS = [
   { name: "Reddit", dot: "bg-red" },
-  { name: "Quora", dot: "bg-red" },
-  { name: "Chrome Web Store", dot: "bg-blue" },
-  { name: "Telegram", dot: "bg-yellow" },
+  { name: "Quora", dot: "bg-yellow" },
+  { name: "Chrome Web Store", dot: "bg-yellow" },
+  { name: "Telegram", dot: "bg-blue" },
 ];
 
 /**

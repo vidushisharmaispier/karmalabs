@@ -41,7 +41,7 @@ export function ExtensionStoreVisual({ variant = "card" }: { variant?: "card" | 
     <div ref={ref} aria-hidden="true" className="relative select-none">
       <MockWindow
         title="Extension research"
-        tone="red"
+        tone="yellow"
         status={<Chip>Keyword map</Chip>}
         bodyClassName={cn("space-y-3", full && "p-5")}
       >

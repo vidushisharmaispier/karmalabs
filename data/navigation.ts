@@ -15,7 +15,7 @@ export const mainNav: NavItem[] = [
 
 export const footerNav = {
   solutions: [
-    { label: "Reddit Comments & Replies", href: SERVICE_LINKS.redditCommentsReplies.details },
+    { label: "Reddit Comments & Posts", href: SERVICE_LINKS.redditCommentsReplies.details },
     { label: "Reddit Intelligence", href: SERVICE_LINKS.redditIntelligence.details },
     { label: "Chrome Extension Installs", href: SERVICE_LINKS.chromeExtensionInstalls.details },
     { label: "Quora Marketing", href: SERVICE_LINKS.quoraMarketing.details },

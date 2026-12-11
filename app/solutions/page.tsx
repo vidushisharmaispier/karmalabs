@@ -117,7 +117,7 @@ export default function SolutionsPage() {
                   <p className="mt-4 max-w-lg text-lead text-muted">{c.tagline}</p>
                   {extras.length > 0 && (
                     <div className="mt-7">
-                      <p className="text-eyebrow text-red">Also covered</p>
+                      <p className={cn("text-eyebrow", theme.text)}>Also covered</p>
                       <ul className="mt-3 flex flex-wrap gap-2">
                         {extras.map((e) => (
                           <li key={e.label}>

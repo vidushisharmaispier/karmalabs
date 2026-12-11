@@ -26,10 +26,21 @@ export interface PricePlan {
   features: string[];
 }
 
+export interface BulkOrderConfig {
+  title: string;
+  badge: string;
+  description: string;
+  discountPercent: number;
+  minQuantity: number;
+  features: string[];
+}
+
 export interface Pricing {
   plans: PricePlan[];
   /** Optional add-on that switches every plan to `addonPrice`. */
   addon?: { label: string; off: string; on: string };
+  /** Optional bulk-order card + customizer mode. */
+  bulkOrder?: BulkOrderConfig;
   /** Extras that come with every plan. */
   perks?: { title: string; body: string }[];
   /** A short line shown under the plans (delivery time, conditions). */
@@ -74,7 +85,7 @@ export const services: Service[] = [
   {
     slug: "reddit-comments-replies",
     key: "redditCommentsReplies",
-    name: "Reddit Comments & Replies",
+    name: "Reddit Comments & Posts",
     kind: "service",
     category: "community",
     icon: "messages",
@@ -202,6 +213,18 @@ export const services: Service[] = [
           features: ["Replies on your own posts", "Contextual comments in relevant threads", "Product mentioned where it fits"],
         },
       ],
+      bulkOrder: {
+        title: "Bulk order?",
+        badge: "Get 10% discount",
+        description: "Mix Reddit posts and comments & replies in one custom order of 10 or more.",
+        discountPercent: 10,
+        minQuantity: 10,
+        features: [
+          "Choose posts, comments & replies, or both",
+          "Minimum order of 10 total units",
+          "10% discount applied to total amount",
+        ],
+      },
     },
   },
 

@@ -17,7 +17,7 @@ export const CHANNELS = [
 export function ExtensionPopup({ inView, rows = 4, className }: { inView: boolean; rows?: number; className?: string }) {
   return (
     <div className={cn("w-full overflow-hidden rounded-[12px] border-2 border-ink bg-cream shadow-nb", className)}>
-      <div className="flex h-10 items-center gap-2 border-b-2 border-ink bg-yellow px-3">
+      <div className="flex h-10 items-center gap-2 border-b-2 border-ink bg-blue px-3 text-white">
         <LabMark />
         <span className="text-[12.5px] font-bold text-ink">TG-Ads Extension</span>
         <span className="relative ml-auto text-ink">
@@ -102,13 +102,13 @@ export function ExtPopupVisual({ variant = "card" }: { variant?: "card" | "full"
         <div className="flex h-10 items-center gap-3 border-b-2 border-ink bg-paper px-3.5">
           <div className="flex gap-1.5">
             <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-coral" />
-            <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-yellow" />
+            <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-blue" />
             <span className="size-2.5 rounded-full border-[1.5px] border-ink bg-mint" />
           </div>
           <div className="flex h-6 flex-1 items-center rounded-[6px] border-[1.5px] border-ink bg-cream px-2.5 font-mono text-[10.5px] text-muted">
             Telegram Ads dashboard
           </div>
-          <span className="grid size-7 place-items-center rounded-[6px] border-[1.5px] border-ink bg-yellow">
+          <span className="grid size-7 place-items-center rounded-[6px] border-[1.5px] border-ink bg-blue text-white">
             <LabMark className="size-4" />
           </span>
         </div>

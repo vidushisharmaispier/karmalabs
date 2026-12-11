@@ -12,14 +12,19 @@ import { cn } from "@/lib/utils";
 
 /**
  * Resolves where a "Get started" button should go.
- * Real checkout URL → checkout. Placeholder → contact page with the
- * service preselected, so the button always works.
+ * Real external checkout URL → external checkout.
+ * Priced service → dedicated `/checkout/<slug>` page.
+ * Custom-quote service → `/contact?service=<slug>`.
  */
 export function resolvePaymentHref(key: ServiceKey): { href: string; placeholder: boolean } {
   const link = SERVICE_LINKS[key];
   if (isPaymentPlaceholder(link.payment)) {
     const slug = link.details.split("/").pop() ?? "";
-    return { href: `/contact?service=${slug}&intent=get-started`, placeholder: true };
+    const service = getService(slug);
+    if (service?.pricing && service.pricing.plans.length > 0) {
+      return { href: `/checkout/${slug}`, placeholder: false };
+    }
+    return { href: `/contact?service=${slug}`, placeholder: false };
   }
   return { href: link.payment, placeholder: false };
 }

@@ -35,29 +35,32 @@ While a link is still a placeholder (anything starting with `#PAYMENT_LINK`), it
 
 Each payment button also carries `data-payment-link` and `data-payment-placeholder` attributes, which you can use for analytics or QA.
 
-### Plans, prices and "Make a payment" buttons
+### Plans, prices, `/checkout`, and "Make a payment" buttons
 
-Plans and prices live in `data/services.ts`, in each service's `pricing` field (Chrome Extension Installs, Reddit Comments & Replies and TG-Ads have plans; the rest show "Get a quote"). They appear on each service page, on cards ("From $X") and on `/pricing`.
+Plans and prices live in `data/services.ts`, in each service's `pricing` field (Chrome Extension Installs, Reddit Comments & Posts and TG-Ads have plans; the rest show "Get a quote"). They appear on each service page, on cards ("From $X") and on `/pricing`.
 
-Every plan has a **Make a payment** button. Its link comes from `lib/payments.ts`:
+Every plan has a **Make a payment** button (`components/pricing/pay-button.tsx`). By default (while `lib/payments.ts` uses `#PAYMENT_LINK_*` placeholders), clicking it routes to an isolated per-service checkout page **`/checkout/<slug>?plan=<paymentKey>`** (Red theme for Reddit, Blue for TG, Yellow for other services), which has 3 sections:
 
-```ts
-"chrome-extension-installs/starter": "#PAYMENT_LINK_CHROME_STARTER",
-"chrome-extension-installs/starter+addon": "#PAYMENT_LINK_CHROME_STARTER_KEYWORDS", // with keyword research
-"tg-ads/account": "#PAYMENT_LINK_TG_ADS_ACCOUNT",
-```
+1. **Order details & plan selection** (service, plan, add-on toggle, pillar theme).
+2. **Payment method & checkout** (Cryptomus, Stripe via `POST /api/payments/checkout` -> Ispier MCP, plus live status polling via `GET /api/payments/invoice/[id]` and a Payment Successful popup).
+3. **Contact / message section** (wired to `POST /api/contact`).
 
-Replace a placeholder with the real checkout URL and that button goes straight to it. While it's still a placeholder, the button opens a short "Online payment is coming soon" message with a link to the contact page; the contact form then opens with the service selected and the chosen plan and price written into the message.
+To override a plan with a static external URL instead, replace its `#PAYMENT_LINK_*` value in `lib/payments.ts`.
 
-To add a plan: add it to the service's `pricing.plans` and add a matching key in `lib/payments.ts`.
+### Environment variables (`.env` / `.env.example`)
+
+- **Ispier Payment Gateway:** `ISPIER_MCP_URL`, `ISPIER_API_KEY`
+- **Nodemailer SMTP:** `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `CONTACT_TO_EMAIL`
+
+Email HTML/text templates live in `lib/server/email-templates.ts` and are sent via `lib/server/mailer.ts`.
 
 ### Contact details
 
-`CONTACT.email` and `CONTACT.telegram` are empty, so nothing is shown. Fill them in to show them in the footer and on the contact page.
+`CONTACT.email` (`karmalabsofficial@gmail.com`) and `CONTACT.telegram` (`KarmaLabsOfficial`) are configured in `lib/constants.ts`.
 
 ### Contact form
 
-`lib/contact.ts` → `submitContactForm()` is a **placeholder**. It validates and shows a success message, but **sends nothing**. Connect it to Formspree, a webhook or an email API before going live.
+`lib/contact.ts` → `submitContactForm()` posts to `POST /api/contact`, which validates the submission and emails `CONTACT_TO_EMAIL` via Nodemailer.
 
 ### Legal pages
 
