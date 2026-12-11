@@ -3,8 +3,10 @@ import "@fontsource/archivo-black/400.css";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/inter/wght-italic.css";
 import { Navbar } from "@/components/layout/navbar";
+import { FloatingContact } from "@/components/contact/floating-contact";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/providers";
+import { ScrollMargins } from "@/components/motion/scroll-margins";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
@@ -36,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-dvh bg-paper font-sans text-ink" suppressHydrationWarning>
         <a
           href="#main"
@@ -50,6 +52,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             {children}
           </main>
           <Footer />
+          <ScrollMargins />
+          <FloatingContact />
         </MotionProvider>
       </body>
     </html>

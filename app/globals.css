@@ -143,6 +143,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
@@ -290,5 +291,190 @@
   scrollbar-width: none;
   &::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@keyframes ca-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.7deg);
+  }
+  50% {
+    transform: translateY(-11px) rotate(1deg);
+  }
+}
+
+@keyframes ca-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ca-typing {
+  0%,
+  65%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes ca-spark {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0) scale(0.9);
+  }
+  50% {
+    transform: translate(5px, -9px) rotate(90deg) scale(1.1);
+  }
+}
+
+@keyframes ca-status {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  85%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes ca-write {
+  0%,
+  10% {
+    transform: scaleX(0.08);
+    opacity: 0.3;
+  }
+  25%,
+  90% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0.08);
+    opacity: 0.3;
+  }
+}
+
+@keyframes ca-badge {
+  0%,
+  60%,
+  85%,
+  100% {
+    transform: scale(1);
+  }
+  67% {
+    transform: scale(1.18) rotate(-5deg);
+  }
+  74% {
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ca-dash {
+  to {
+    stroke-dashoffset: -34;
+  }
+}
+
+.ca-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ca-float 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+.ca-f1 { animation-delay: 0s; }
+.ca-f2 { animation-delay: -1.3s; }
+.ca-f3 { animation-delay: -2.5s; }
+.ca-f4 { animation-delay: -3.3s; }
+
+.ca-appear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ca-arrive 0.85s cubic-bezier(0.17, 0.89, 0.35, 1.4) both;
+}
+.ca-a2 { animation-delay: 0.15s; }
+.ca-a3 { animation-delay: 0.3s; }
+.ca-a4 { animation-delay: 0.45s; }
+
+.ca-typing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ca-typing 1.35s ease-in-out infinite;
+}
+.ca-d2 { animation-delay: 0.18s; }
+.ca-d3 { animation-delay: 0.36s; }
+
+.ca-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ca-spark 2.8s ease-in-out infinite;
+}
+.ca-spark2 { animation-delay: -1.4s; }
+
+.ca-status {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ca-status 3.5s ease-out infinite;
+}
+
+.ca-line {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: ca-write 6s ease-in-out infinite;
+}
+.ca-line2 { animation-delay: 0.16s; }
+
+.ca-badge-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ca-badge 5s ease-in-out infinite;
+}
+
+.ca-cardface {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  cursor: default;
+}
+.ca-cardface:hover {
+  transform: scale(1.07) rotate(-2deg);
+}
+
+.ca-wave {
+  stroke-dasharray: 7 10;
+  animation: ca-dash 2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-float,
+  .ca-appear,
+  .ca-typing,
+  .ca-spark,
+  .ca-status,
+  .ca-line,
+  .ca-badge-pop,
+  .ca-wave {
+    animation: none !important;
+  }
+  .ca-cardface {
+    transition: none;
+  }
+  .ca-cardface:hover {
+    transform: none;
+  }
+  .ca-status {
+    opacity: 0;
   }
 }

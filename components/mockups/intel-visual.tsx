@@ -6,10 +6,10 @@ import { cn } from "@/lib/utils";
 import { Chip, LiveDot, MockWindow, Track } from "./primitives";
 
 const TOPICS = [
-  { label: "Pricing complaints", value: 86, tone: "blue" },
+  { label: "Pricing complaints", value: 86, tone: "red" },
   { label: "Switching from competitors", value: 64, tone: "red" },
-  { label: "Missing integrations", value: 52, tone: "blue" },
-  { label: "Onboarding friction", value: 38, tone: "blue" },
+  { label: "Missing integrations", value: 52, tone: "red" },
+  { label: "Onboarding friction", value: 38, tone: "red" },
 ] as const;
 
 /* Monthly mention counts for one topic (illustrative, 0–100 scale). */
@@ -24,7 +24,7 @@ export function IntelVisual({ variant = "card" }: { variant?: "card" | "full" })
     <div ref={ref} aria-hidden="true" className="relative select-none">
       <MockWindow
         title="Reddit Intelligence"
-        tone="blue"
+        tone="red"
         status={
           <span className="inline-flex items-center gap-1.5 font-bold">
             <LiveDot /> 14 subreddits
@@ -47,7 +47,7 @@ export function IntelVisual({ variant = "card" }: { variant?: "card" | "full" })
               <span className="font-mono text-[10.5px] font-medium tabular-nums text-ink">{t.value}</span>
               <Track className="col-span-2">
                 <m.div
-                  className={cn("h-full border-r-[1.5px] border-ink", t.tone === "blue" ? "bg-blue" : "bg-red")}
+                  className="h-full border-r-[1.5px] border-ink bg-red"
                   initial={{ width: 0 }}
                   animate={inView ? { width: `${t.value}%` } : undefined}
                   transition={{ duration: 0.9, delay: 0.1 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
@@ -70,7 +70,7 @@ export function IntelVisual({ variant = "card" }: { variant?: "card" | "full" })
                     key={i}
                     className={cn(
                       "flex-1 rounded-t-[4px] border-[1.5px] border-ink",
-                      i >= BARS.length - 3 ? "bg-blue" : "bg-cream",
+                      i >= BARS.length - 3 ? "bg-red" : "bg-cream",
                     )}
                     initial={{ height: 0 }}
                     animate={inView ? { height: `${h}%` } : undefined}

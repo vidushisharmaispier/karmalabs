@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronRight, X } from "lucide-react";
 import type { Service } from "@/data/services";
 import { getRelatedServices } from "@/data/services";
-import { categoryTheme, getCategory } from "@/data/categories";
+import { getCategory, getServiceTheme } from "@/data/categories";
 import { Container, Section } from "@/components/ui/container";
 import { SectionHeading, Sticker } from "@/components/ui/section-heading";
 import { ButtonLink } from "@/components/ui/button";
@@ -18,10 +18,10 @@ import { cn } from "@/lib/utils";
 
 export function ServiceDetail({ service }: { service: Service }) {
   const category = getCategory(service.category);
-  const theme = categoryTheme[service.category];
+  const theme = getServiceTheme(service.slug);
   const isProduct = service.kind === "product";
   const related = getRelatedServices(service, 3);
-  const tone = service.category === "community" ? "red" : service.category === "intelligence" ? "blue" : "yellow";
+  const tone = service.slug.includes("reddit") ? "red" : service.slug.includes("tg") ? "blue" : "yellow";
 
   return (
     <>
@@ -49,7 +49,7 @@ export function ServiceDetail({ service }: { service: Service }) {
           </nav>
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
-            <div className={cn(isProduct ? "lg:col-span-8" : "lg:col-span-6")}>
+            <div className="lg:col-span-6">
               <div className="animate-rise" style={{ animationDelay: "40ms" }}>
                 <Sticker tone={tone}>
                   <Icon name={service.icon} className="size-4" />
@@ -58,10 +58,7 @@ export function ServiceDetail({ service }: { service: Service }) {
                 </Sticker>
               </div>
               <h1
-                className={cn(
-                  "animate-rise mt-7 text-ink",
-                  isProduct ? "text-display" : "text-[clamp(2.3rem,1rem+3.4vw,3.9rem)] leading-[1] tracking-[-0.045em]",
-                )}
+                className="animate-rise mt-7 text-[clamp(2.3rem,1rem+3.4vw,3.9rem)] leading-[1] tracking-[-0.045em] text-ink"
                 style={{ animationDelay: "80ms" }}
               >
                 {service.hero.title}
@@ -83,28 +80,15 @@ export function ServiceDetail({ service }: { service: Service }) {
               </div>
             </div>
 
-            {!isProduct && (
-              <div className="animate-rise relative lg:col-span-6" style={{ animationDelay: "160ms" }}>
-                <div className={cn("relative rotate-[0.6deg] rounded-[16px] border-2 border-ink p-4 shadow-nb-lg sm:p-6", theme.fill)}>
-                  <div aria-hidden="true" className="absolute inset-0 rounded-[20px] bg-grid-light" />
-                  <div className="relative -rotate-[0.6deg]">
-                    <ServiceVisual id={service.visual} />
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {isProduct && (
-            <div className="animate-rise relative mt-14 lg:mt-16" style={{ animationDelay: "220ms" }}>
-              <div className="relative rounded-[16px] border-2 border-ink bg-ink p-3 shadow-nb-lg sm:p-5">
+            <div className="animate-rise relative lg:col-span-6" style={{ animationDelay: "160ms" }}>
+              <div className={cn("relative rotate-[0.6deg] rounded-[16px] border-2 border-ink p-4 shadow-nb-lg sm:p-6", theme.fill)}>
                 <div aria-hidden="true" className="absolute inset-0 rounded-[20px] bg-grid-light" />
-                <div className="relative">
-                  <ServiceVisual id={service.visual} variant="full" />
+                <div className="relative -rotate-[0.6deg]">
+                  <ServiceVisual id={service.visual} />
                 </div>
               </div>
             </div>
-          )}
+          </div>
         </Container>
       </section>
 
@@ -330,7 +314,7 @@ export function ServiceDetail({ service }: { service: Service }) {
           </div>
           <ul className="mt-8 grid gap-5 md:grid-cols-3">
             {related.map((r) => {
-              const t = categoryTheme[r.category];
+              const t = getServiceTheme(r.slug);
               return (
                 <li key={r.slug}>
                   <Link

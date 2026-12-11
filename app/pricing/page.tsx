@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/data/services";
-import { categoryTheme, getCategory } from "@/data/categories";
+import { getCategory, getServiceTheme } from "@/data/categories";
 import { Container, Section } from "@/components/ui/container";
 import { PageHero } from "@/components/ui/page-hero";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
@@ -46,7 +46,7 @@ export default function PricingPage() {
                 href={`#${s.slug}`}
                 className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-cream px-4 py-2 text-sm font-extrabold text-ink shadow-nb-sm transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-nb"
               >
-                <span className={cn("size-2.5 rotate-45 border-[1.5px] border-ink", categoryTheme[s.category].dot)} aria-hidden="true" />
+                <span className={cn("size-2.5 rotate-45 border-[1.5px] border-ink", getServiceTheme(s.slug).dot)} aria-hidden="true" />
                 {s.name}
               </a>
             </li>
@@ -55,7 +55,7 @@ export default function PricingPage() {
       </PageHero>
 
       {priced.map((s, i) => {
-        const theme = categoryTheme[s.category];
+        const theme = getServiceTheme(s.slug);
         return (
           <Section
             key={s.slug}
@@ -105,7 +105,7 @@ export default function PricingPage() {
           </p>
           <ul className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             {onRequest.map((s) => {
-              const theme = categoryTheme[s.category];
+              const theme = getServiceTheme(s.slug);
               return (
                 <li key={s.slug} className="flex flex-col overflow-hidden rounded-[18px] border-2 border-ink bg-cream shadow-nb">
                   <div aria-hidden="true" className={cn("h-2.5 border-b-2 border-ink", theme.dot)} />

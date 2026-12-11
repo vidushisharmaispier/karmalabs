@@ -28,7 +28,7 @@ export function WarmupVisual({ variant = "card" }: { variant?: "card" | "full" }
     <div ref={ref} aria-hidden="true" className="relative select-none">
       <MockWindow
         title="TG-Warmup"
-        tone="yellow"
+        tone="blue"
         status={
           <span className="inline-flex items-center gap-1.5 font-bold">
             <LiveDot /> Routine running

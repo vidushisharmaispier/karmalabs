@@ -45,16 +45,19 @@ export function validateForm(values: ContactFormValues): ContactFormErrors {
 }
 
 /**
- * Placeholder submission handler.
- *
- * TODO: connect this to your form backend (Formspree, a CRM webhook,
- * an email API, etc.). Until then, nothing is sent anywhere: the
- * function only simulates a short network delay and resolves.
+ * Submits the contact form to /api/contact (Nodemailer).
  */
 export async function submitContactForm(values: ContactFormValues): Promise<{ ok: true }> {
-  if (process.env.NODE_ENV !== "production") {
-    console.info("[contact] placeholder submission", values);
+  const res = await fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(values),
+  });
+
+  if (!res.ok) {
+    const data = (await res.json().catch(() => null)) as { error?: { message?: string } } | null;
+    throw new Error(data?.error?.message || "Unable to send your message.");
   }
-  await new Promise((resolve) => setTimeout(resolve, 900));
+
   return { ok: true };
 }

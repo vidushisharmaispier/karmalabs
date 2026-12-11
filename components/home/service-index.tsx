@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { services } from "@/data/services";
-import { categoryTheme } from "@/data/categories";
+import { getServiceTheme } from "@/data/categories";
 import { cn } from "@/lib/utils";
 
 function Row({ hidden = false }: { hidden?: boolean }) {
@@ -13,7 +13,7 @@ function Row({ hidden = false }: { hidden?: boolean }) {
             tabIndex={hidden ? -1 : undefined}
             className="inline-flex h-14 items-center gap-3 px-5 text-base font-bold tracking-[-0.02em] text-white transition-colors hover:text-yellow"
           >
-            <span className={cn("size-3 rotate-45 border-[1.5px] border-white", categoryTheme[s.category].fill)} aria-hidden="true" />
+            <span className={cn("size-3 rotate-45 border-[1.5px] border-white", getServiceTheme(s.slug).fill)} aria-hidden="true" />
             {s.name}
           </Link>
         </li>

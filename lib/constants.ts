@@ -20,8 +20,8 @@ export const SITE = {
  * email address / Telegram handle when they are ready.
  */
 export const CONTACT = {
-  email: "", // e.g. "hello@karmalabs.cc"
-  telegram: "", // e.g. "karmalabs" (without the @)
+  email: "karmalabsofficial@gmail.com",
+  telegram: "KarmaLabsOfficial",
 } as const;
 
 /**

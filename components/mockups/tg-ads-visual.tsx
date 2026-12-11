@@ -39,7 +39,7 @@ export function WorkflowSteps({ step, compact = false }: { step: number; compact
               className={cn(
                 "relative grid size-[24px] shrink-0 place-items-center rounded-full border-2 border-ink transition-colors duration-300",
                 state === "done" && "bg-mint text-ink",
-                state === "active" && "bg-yellow text-ink",
+                state === "active" && "bg-blue text-white",
                 state === "idle" && "bg-cream text-ink/40",
               )}
             >
@@ -80,7 +80,7 @@ export function TgAdsVisual({ variant = "card" }: { variant?: "card" | "full" })
     <div ref={ref} aria-hidden="true" className="relative select-none">
       <MockWindow
         title="TG-Ads"
-        tone="yellow"
+        tone="blue"
         status={
           <span className="inline-flex items-center gap-1.5 font-bold">
             <LiveDot /> Automation on
@@ -122,7 +122,7 @@ export function TgAdsVisual({ variant = "card" }: { variant?: "card" | "full" })
                     key={i}
                     className={cn(
                       "flex-1 rounded-t-[3px] border-[1.5px] border-ink transition-[height] duration-700",
-                      i === 9 ? "bg-yellow" : "bg-cream",
+                      i === 9 ? "bg-blue" : "bg-cream",
                     )}
                     style={{ height: `${h}%` }}
                   />

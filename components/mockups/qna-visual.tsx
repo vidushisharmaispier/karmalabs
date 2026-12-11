@@ -61,7 +61,7 @@ export function QnaVisual({ variant = "card" }: { variant?: "card" | "full" }) {
     <div ref={ref} aria-hidden="true" className="relative select-none">
       <MockWindow
         title="Answer studio"
-        tone="red"
+        tone="yellow"
         status={<Chip tone="yellow">High intent</Chip>}
         bodyClassName={cn("bg-paper", full && "grid gap-3 p-5 sm:grid-cols-[1.5fr_1fr]")}
       >

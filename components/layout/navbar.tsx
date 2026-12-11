@@ -9,7 +9,7 @@ import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { mainNav } from "@/data/navigation";
-import { categories, categoryTheme } from "@/data/categories";
+import { categories, categoryTheme, getServiceTheme } from "@/data/categories";
 import { getService } from "@/data/services";
 import { products } from "@/data/products";
 import { cn } from "@/lib/utils";
@@ -228,7 +228,10 @@ export function Navbar() {
             transition={{ duration: 0.18 }}
             className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto bg-paper xl:hidden"
             onClick={(e) => {
-              if ((e.target as HTMLElement).closest("a")) setMobileOpen(false);
+              if ((e.target as HTMLElement).closest("a")) {
+                document.documentElement.style.overflow = "";
+                setMobileOpen(false);
+              }
             }}
           >
             <MobileMenu pathname={pathname} />
@@ -269,13 +272,14 @@ function SolutionsPanel() {
                 {c.entries.map((entry) => {
                   const s = getService(entry.slug);
                   if (!s) return null;
+                  const sTheme = getServiceTheme(s.slug);
                   return (
                     <li key={entry.label}>
                       <Link
                         href={`/services/${entry.slug}`}
                         className="group/item flex items-center gap-2.5 rounded-[8px] border-2 border-transparent px-2 py-2 text-sm font-bold text-ink transition-colors hover:border-ink hover:bg-paper"
                       >
-                        <span className={cn("grid size-7 shrink-0 place-items-center rounded-[7px] border-[1.5px] border-ink", theme.fill)}>
+                        <span className={cn("grid size-7 shrink-0 place-items-center rounded-[7px] border-[1.5px] border-ink", sTheme.fill)}>
                           <Icon name={s.icon} className="size-3.5" strokeWidth={2.25} />
                         </span>
                         <span className="flex-1">{entry.label}</span>
@@ -312,14 +316,16 @@ function ProductsPanel() {
   return (
     <PanelShell className="w-[560px]">
       <ul className="space-y-1 p-2.5">
-        {products.map((p) => (
+        {products.map((p) => {
+          const pTheme = getServiceTheme(p.slug);
+          return (
           <li key={p.slug}>
             <Link
               href={`/services/${p.slug}`}
-              className="flex items-start gap-3.5 rounded-[10px] border-2 border-transparent p-3 transition-colors hover:border-ink hover:bg-yellow-soft"
+              className="flex items-start gap-3.5 rounded-[10px] border-2 border-transparent p-3 transition-colors hover:border-ink hover:bg-blue-soft"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-[9px] border-2 border-ink bg-yellow shadow-nb-sm">
-                <Icon name={p.icon} className="size-[18px] text-ink" strokeWidth={2.25} />
+              <span className={cn("grid size-10 shrink-0 place-items-center rounded-[9px] border-2 border-ink shadow-nb-sm", pTheme.fill)}>
+                <Icon name={p.icon} className="size-[18px]" strokeWidth={2.25} />
               </span>
               <span className="min-w-0">
                 <span className="flex items-baseline gap-2">
@@ -330,7 +336,8 @@ function ProductsPanel() {
               </span>
             </Link>
           </li>
-        ))}
+          );
+        })}
       </ul>
       <div className="flex items-center justify-between border-t-2 border-ink bg-paper px-5 py-3 text-sm">
         <span className="font-medium text-muted">Built for Telegram advertising teams.</span>
@@ -398,7 +405,8 @@ function MobileMenu({ pathname }: { pathname: string }) {
               <ul className="p-1.5">
                 {c.entries.map((e) => (
                   <li key={e.label}>
-                    <Link href={`/services/${e.slug}`} className="block rounded-[8px] px-2.5 py-2 text-[0.9375rem] font-semibold text-ink">
+                    <Link href={`/services/${e.slug}`} className="flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[0.9375rem] font-semibold text-ink">
+                      <span className={cn("size-2 shrink-0 rounded-full border border-ink", getServiceTheme(e.slug).dot)} aria-hidden="true" />
                       {e.label}
                     </Link>
                   </li>
@@ -419,8 +427,8 @@ function MobileMenu({ pathname }: { pathname: string }) {
                 href={`/services/${p.slug}`}
                 className="flex items-center gap-3 rounded-[10px] border-2 border-ink bg-cream px-3 py-2.5"
               >
-                <span className="grid size-8 place-items-center rounded-[7px] border-[1.5px] border-ink bg-yellow">
-                  <Icon name={p.icon} className="size-4 text-ink" strokeWidth={2.25} />
+                <span className={cn("grid size-8 place-items-center rounded-[7px] border-[1.5px] border-ink", getServiceTheme(p.slug).fill)}>
+                  <Icon name={p.icon} className="size-4" strokeWidth={2.25} />
                 </span>
                 <span className="font-display tracking-[-0.02em] text-ink">{p.name}</span>
                 <span className="text-xs font-medium text-muted">{p.productType}</span>

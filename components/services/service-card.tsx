@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Service } from "@/data/services";
-import { categoryTheme, getCategory } from "@/data/categories";
+import { getCategory, getServiceTheme } from "@/data/categories";
 import { SERVICE_LINKS } from "@/lib/constants";
 import { Icon } from "@/components/ui/icon";
 import { PaymentButton } from "./payment-cta";
@@ -25,7 +25,7 @@ export function ServiceCard({
   tone?: string;
   className?: string;
 }) {
-  const theme = categoryTheme[service.category];
+  const theme = getServiceTheme(service.slug);
   const category = getCategory(service.category);
   const details = SERVICE_LINKS[service.key].details;
   const isProduct = service.kind === "product";

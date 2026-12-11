@@ -106,14 +106,14 @@ export default async function ContactPage({
                 <div className="mb-8 flex gap-3 rounded-[12px] border-2 border-ink bg-yellow-soft p-4 text-sm font-medium leading-relaxed text-ink">
                   <Info className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                   <p>
-                    Online payment for <span className="font-extrabold">{service.name}</span> is coming soon.
+                    You&rsquo;re inquiring about <span className="font-extrabold">{service.name}</span>.
                     {plan && planPrice !== undefined ? (
                       <>
                         {" "}
-                        You chose <span className="font-extrabold">{planLabel}</span> (${planPrice.toLocaleString("en-US")}).
+                        Selected plan: <span className="font-extrabold">{planLabel}</span> (${planPrice.toLocaleString("en-US")}).
                       </>
                     ) : null}{" "}
-                    Send your details below and we&rsquo;ll help you complete your order.
+                    Send your details below and we&rsquo;ll help you get started.
                   </p>
                 </div>
               )}

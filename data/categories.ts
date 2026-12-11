@@ -26,7 +26,7 @@ export const categories: Category[] = [
     tagline: "Earn visibility inside the communities where your customers research, compare and decide.",
     anchor: "community",
     items: [
-      { label: "Reddit Comments & Replies", slug: "reddit-comments-replies" },
+      { label: "Reddit Comments & Posts", slug: "reddit-comments-replies" },
       { label: "Reddit Marketing", slug: "reddit-comments-replies" },
       { label: "Quora Marketing", slug: "quora-marketing" },
       { label: "Chrome Extension Installs", slug: "chrome-extension-installs" },
@@ -58,6 +58,9 @@ export const categories: Category[] = [
       { label: "TG-Ads", slug: "tg-ads" },
       { label: "TG-Warmup", slug: "tg-warmup" },
       { label: "TG-Ads Extension", slug: "tg-ads-extension" },
+      { label: "Telegram Ads Funding", slug: "tg-ads" },
+      { label: "Account Warmup Automation", slug: "tg-warmup" },
+      { label: "Channel Analytics", slug: "tg-ads-extension" },
     ],
   },
 ];
@@ -107,3 +110,16 @@ export const categoryTheme: Record<
     softHex: "#FFF0B8",
   },
 };
+
+/**
+ * Consistent per-service visual theme across cards, detail pages, pricing, navbar, and checkout:
+ * - Reddit-related services -> Red
+ * - Telegram (TG) services/products -> Blue
+ * - All other services (Chrome Extension Installs, Quora Marketing, etc.) -> Yellow
+ */
+export function getServiceTheme(slug: string) {
+  const s = slug.toLowerCase();
+  if (s.includes("reddit")) return categoryTheme.community;
+  if (s.includes("tg")) return categoryTheme.intelligence;
+  return categoryTheme.automation;
+}
