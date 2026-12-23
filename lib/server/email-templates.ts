@@ -21,6 +21,10 @@ export interface ContactEmailData {
   email: string;
   company?: string;
   serviceName: string;
+  /** e.g. "SaaS & software, Other: pet supplies" */
+  niches?: string;
+  /** Set when the visitor came from a "Book an order" button. */
+  order?: { label: string; price: number };
   message: string;
 }
 
@@ -218,28 +222,35 @@ export function buildContactInquiryEmail(data: ContactEmailData): {
   html: string;
   text: string;
 } {
-  const subject = `[Karma Labs Contact] ${data.serviceName} — ${data.name}`;
+  const orderLine = data.order ? `${data.order.label} ($${data.order.price.toLocaleString("en-US")})` : "";
+  const subject = data.order
+    ? `[Karma Labs Order] ${data.serviceName}: ${orderLine} — ${data.name}`
+    : `[Karma Labs Contact] ${data.serviceName} — ${data.name}`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
 <body style="font-family:Inter,Arial,sans-serif;color:#111315;background:#F3EFE5;padding:20px;">
   <div style="max-width:560px;margin:0 auto;background:#FFFDF8;border:2px solid #111315;border-radius:14px;padding:22px;">
-    <h2 style="margin:0 0 12px;">New Contact Message</h2>
+    <h2 style="margin:0 0 12px;">${data.order ? "New Order Booking" : "New Contact Message"}</h2>
     <p style="margin:4px 0;"><strong>Name:</strong> ${escapeHtml(data.name)}</p>
     <p style="margin:4px 0;"><strong>Email:</strong> ${escapeHtml(data.email)}</p>
     ${data.company ? `<p style="margin:4px 0;"><strong>Company:</strong> ${escapeHtml(data.company)}</p>` : ""}
     <p style="margin:4px 0;"><strong>Service:</strong> ${escapeHtml(data.serviceName)}</p>
+    ${data.order ? `<p style="margin:4px 0;"><strong>Order:</strong> ${escapeHtml(orderLine)}</p>` : ""}
+    ${data.niches ? `<p style="margin:4px 0;"><strong>Niches:</strong> ${escapeHtml(data.niches)}</p>` : ""}
     <div style="margin-top:14px;padding:14px;background:#F3EFE5;border:2px solid #111315;border-radius:10px;white-space:pre-wrap;">${escapeHtml(data.message)}</div>
   </div>
 </body>
 </html>`;
 
   const text = [
-    `New Contact Message`,
+    data.order ? `New Order Booking` : `New Contact Message`,
     `Name: ${data.name}`,
     `Email: ${data.email}`,
     ...(data.company ? [`Company: ${data.company}`] : []),
     `Service: ${data.serviceName}`,
+    ...(data.order ? [`Order: ${orderLine}`] : []),
+    ...(data.niches ? [`Niches: ${data.niches}`] : []),
     ``,
     data.message,
   ].join("\n");

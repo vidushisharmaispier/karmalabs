@@ -1,5 +1,6 @@
 import { getService } from "@/data/services";
-import { validateForm, type ContactFormValues } from "@/lib/contact";
+import { formatNiches, validateForm, type ContactFormValues } from "@/lib/contact";
+import { describePlan } from "@/lib/plans";
 import { PaymentErrorCode } from "@/lib/payments/enums";
 import { sendContactEmail } from "@/lib/server/mailer";
 import {
@@ -33,6 +34,11 @@ export async function POST(request: Request) {
     service: typeof raw.service === "string" ? raw.service.trim() : "",
     message: typeof raw.message === "string" ? raw.message.trim() : "",
   };
+  // The contact page sends niches; the floating widget doesn't.
+  if (Array.isArray(raw.niches)) {
+    values.niches = raw.niches.filter((n): n is string => typeof n === "string").slice(0, 20);
+    values.otherNiche = typeof raw.otherNiche === "string" ? raw.otherNiche.trim() : "";
+  }
 
   const errors = validateForm(values);
   const firstField = (Object.keys(errors) as (keyof ContactFormValues)[]).find((k) => errors[k]);
@@ -43,6 +49,8 @@ export async function POST(request: Request) {
   }
 
   const serviceName = getService(values.service)?.name ?? values.service;
+  // The plan's name and price come from our own data, never from the request.
+  const order = typeof raw.plan === "string" ? describePlan(raw.plan, values.service) : undefined;
 
   try {
     const result = await sendContactEmail({
@@ -50,6 +58,8 @@ export async function POST(request: Request) {
       email: values.email,
       company: values.company || undefined,
       serviceName,
+      niches: values.niches?.length ? formatNiches(values.niches, values.otherNiche) : undefined,
+      order: order ? { label: order.label, price: order.price } : undefined,
       message: values.message,
     });
 
@@ -57,7 +67,7 @@ export async function POST(request: Request) {
       return jsonError(
         503,
         PaymentErrorCode.GATEWAY_UNAVAILABLE,
-        "Email service is not configured yet. Please email us directly.",
+        "Our contact form can’t send email right now. Please email us directly.",
       );
     }
 

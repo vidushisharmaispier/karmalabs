@@ -17,8 +17,10 @@ import { redditAccounts } from "@/data/reddit-accounts";
 import { getService } from "@/data/services";
 import { Container } from "@/components/ui/container";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
-import { PayButton } from "@/components/pricing/pay-button";
-import { formatPrice, paymentKey } from "@/lib/payments";
+import { formatPrice } from "@/lib/payments";
+import { BookOrderButton } from "@/components/reddit/book-order-button";
+import { OrderLine } from "@/components/reddit/order-line";
+import { StickyOrderButton } from "@/components/reddit/sticky-order-button";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -36,6 +38,7 @@ const SERIF = "font-[family-name:Georgia,Cambria,Times_New_Roman,serif]";
 const SKY = "text-[#8db8ff]";
 
 const SERVICE_SLUG = "reddit-comments-replies";
+
 
 /**
  * Prices come from data/services.ts (the "posts" and "comments" plans of
@@ -91,13 +94,6 @@ const COMPARISON = [
   { label: "How it was set up", fresh: "Created in a hurry", ours: "Carefully created profile sessions" },
   { label: "Brand mentions per account", fresh: "As many as it can fit", ours: "One" },
   { label: "Where it posts", fresh: "Wherever it’s allowed", ours: "The location you choose" },
-];
-
-const STEPS = [
-  { title: "Tell us the target", body: "Your brand, what you want said, and the subreddit or thread where it should appear." },
-  { title: "We match an account", body: "An aged account whose history fits that niche, used for your mention and nothing else." },
-  { title: "We place it", body: "Your post or comment goes live, written to fit the thread instead of reading like an ad." },
-  { title: "You get the link", body: "We send you the live link, so you can see your brand on Reddit for yourself." },
 ];
 
 const INCLUDED = [
@@ -325,9 +321,9 @@ export default function RedditPage() {
                 Get your brand mentioned on Reddit by aged accounts with real, niche-specific history. You pick the subreddit, we
                 pick the right account, and you get the live link. No fresh accounts. No overload. No guesswork.
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="#pricing" size="lg" arrow>
-                  See pricing
+              <div id="reddit-hero-cta" className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <ButtonLink href="#how-to-order" size="lg" arrow>
+                  Place Reddit order
                 </ButtonLink>
                 <ButtonLink href="/reddit/acc-preview" variant="secondary" size="lg">
                   View our accounts
@@ -571,22 +567,17 @@ export default function RedditPage() {
         </Container>
       </section>
 
-      {/* How it works */}
-      <section className="border-t-2 border-white/10 py-20 lg:py-24">
+      {/* How to place an order */}
+      <section id="how-to-order" className="scroll-mt-[-2rem] border-t-2 border-white/10 py-20 lg:py-24">
         <Container>
-          <SectionTitle eyebrow="How it works" sub="Four steps from your brief to your brand on Reddit.">
-            From brief to <span className="text-mint">live link</span>
+          <SectionTitle eyebrow="How it works" sub="Four stops from first message to live link. You only pay once we’ve confirmed your order is doable.">
+            How to place <span className="text-mint">an order</span>
           </SectionTitle>
-
-          <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((s, i) => (
-              <li key={s.title} className="relative flex flex-col rounded-[16px] border-2 border-ink bg-cream p-6 text-ink shadow-[5px_5px_0_0_#000]">
-                <span className={cn(MONO, "text-[0.85rem] font-bold text-red")}>Step {i + 1}</span>
-                <h3 className="mt-3 text-[1.3rem] leading-[1.1] tracking-[-0.02em]">{s.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{s.body}</p>
-              </li>
-            ))}
-          </ol>
+          <OrderLine commentPrice={commentPrice} postPrice={postPrice} maxAge={maxAge} className="mt-12" />
+          <div className="mt-10 flex flex-col items-center gap-3">
+            <BookOrderButton commentPrice={commentPrice} postPrice={postPrice} maxAge={maxAge} size="lg" label="Place an order" />
+            <p className={cn(MONO, "text-[0.75rem] uppercase tracking-[0.1em] text-white/45")}>No payment until stop 03</p>
+          </div>
         </Container>
       </section>
 
@@ -615,7 +606,13 @@ export default function RedditPage() {
               <p className="mt-4 text-muted">1 brand mention at the location of your choice.</p>
               <p className="mt-2 text-[0.95rem] text-muted">Best for answering “what should I use?” threads where buyers are already deciding.</p>
               <div className="mt-auto pt-8">
-                <PayButton paymentKey={paymentKey(SERVICE_SLUG, "comments")} serviceSlug={SERVICE_SLUG} />
+                <BookOrderButton
+                  plan={{ name: "One comment", price: commentPrice }}
+                  commentPrice={commentPrice}
+                  postPrice={postPrice}
+                  maxAge={maxAge}
+                  className="w-full"
+                />
               </div>
             </article>
 
@@ -630,7 +627,13 @@ export default function RedditPage() {
               <p className="mt-4 text-muted">1 branded post in the subreddit or location of your choice.</p>
               <p className="mt-2 text-[0.95rem] text-muted">Best for launches, announcements and starting your own conversation.</p>
               <div className="mt-auto pt-8">
-                <PayButton paymentKey={paymentKey(SERVICE_SLUG, "posts")} serviceSlug={SERVICE_SLUG} />
+                <BookOrderButton
+                  plan={{ name: "One post", price: postPrice }}
+                  commentPrice={commentPrice}
+                  postPrice={postPrice}
+                  maxAge={maxAge}
+                  className="w-full"
+                />
               </div>
             </article>
           </div>
@@ -704,13 +707,12 @@ export default function RedditPage() {
               <ButtonLink href="#pricing" size="lg" arrow>
                 See pricing
               </ButtonLink>
-              <ButtonLink href={`/contact?service=${SERVICE_SLUG}`} variant="dark" size="lg">
-                Talk to us
-              </ButtonLink>
+              <BookOrderButton commentPrice={commentPrice} postPrice={postPrice} maxAge={maxAge} variant="dark" size="lg" />
             </div>
           </div>
         </Container>
       </section>
+      <StickyOrderButton heroId="reddit-hero-cta" targetId="how-to-order" fromPrice={Math.min(commentPrice, postPrice)} />
     </div>
   );
 }

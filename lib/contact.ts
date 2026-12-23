@@ -1,12 +1,26 @@
+import { getNiches, OTHER_NICHE } from "@/data/niches";
+import { getService } from "@/data/services";
+import { CONTACT } from "@/lib/constants";
+import { describePlan } from "@/lib/plans";
+import { gmailComposeUrl, mailtoUrl } from "@/lib/email-links";
+
 export interface ContactFormValues {
   name: string;
   email: string;
   company: string;
   service: string;
   message: string;
+  /** Niches picked on the contact page. The floating contact widget doesn't ask, so it leaves this out. */
+  niches?: string[];
+  /** The visitor's own niche, when "Other" is picked. */
+  otherNiche?: string;
+  /** Plan key from a "Book an order" button, e.g. "reddit-comments-replies/comments". */
+  plan?: string;
 }
 
 export type ContactFormErrors = Partial<Record<keyof ContactFormValues, string>>;
+
+const TEXT_FIELDS = ["name", "email", "company", "service", "message"] as const;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -32,16 +46,43 @@ export function validateField(field: keyof ContactFormValues, value: string): st
       if (v.length < 20) return "Add a bit more detail (at least 20 characters).";
       if (v.length > 2000) return "Keep your message under 2,000 characters.";
       return undefined;
+    default:
+      return undefined;
   }
+}
+
+/** Checks the niche picks against the service's list. */
+export function validateNiches(service: string, niches: string[], otherNiche = ""): {
+  niches?: string;
+  otherNiche?: string;
+} {
+  const options = getNiches(service);
+  if (options.length === 0) return {};
+  if (niches.length === 0) return { niches: "Pick at least one niche." };
+  if (niches.some((n) => !options.includes(n))) return { niches: "Pick niches from the list." };
+  if (niches.includes(OTHER_NICHE)) {
+    const v = otherNiche.trim();
+    if (!v) return { otherNiche: "Tell us your niche." };
+    if (v.length > 80) return { otherNiche: "Keep your niche under 80 characters." };
+  }
+  return {};
 }
 
 export function validateForm(values: ContactFormValues): ContactFormErrors {
   const errors: ContactFormErrors = {};
-  (Object.keys(values) as (keyof ContactFormValues)[]).forEach((field) => {
+  TEXT_FIELDS.forEach((field) => {
     const error = validateField(field, values[field]);
     if (error) errors[field] = error;
   });
+  if (values.niches !== undefined && !errors.service) {
+    Object.assign(errors, validateNiches(values.service, values.niches, values.otherNiche));
+  }
   return errors;
+}
+
+/** The niches as one readable line, with the visitor's own niche in place of "Other". */
+export function formatNiches(niches: string[], otherNiche = ""): string {
+  return niches.map((n) => (n === OTHER_NICHE ? `Other: ${otherNiche.trim()}` : n)).join(", ");
 }
 
 /**
@@ -60,4 +101,34 @@ export async function submitContactForm(values: ContactFormValues): Promise<{ ok
   }
 
   return { ok: true };
+}
+
+/** What to tell the visitor when sending fails. */
+export function submitErrorMessage(err: unknown): string {
+  // fetch() itself failing means the request never reached the server.
+  if (err instanceof TypeError) return "We couldn’t reach the server. Check your connection and try again.";
+  return err instanceof Error && err.message ? err.message : "Your message wasn’t sent.";
+}
+
+/**
+ * Email links with everything the visitor typed, so they can still send the
+ * message if the form can't: Gmail in a browser tab, and a mailto: link for
+ * desktop email apps.
+ */
+export function contactEmailLinks(values: ContactFormValues): { gmail: string; mailto: string } {
+  const serviceName = getService(values.service)?.name ?? values.service;
+  const order = values.plan ? describePlan(values.plan, values.service) : undefined;
+  const lines = [
+    `Name: ${values.name.trim()}`,
+    `Email: ${values.email.trim()}`,
+    ...(values.company.trim() ? [`Company: ${values.company.trim()}`] : []),
+    `Service: ${serviceName}`,
+    ...(order ? [`Order: ${order.label} ($${order.price.toLocaleString("en-US")})`] : []),
+    ...(values.niches?.length ? [`Niches: ${formatNiches(values.niches, values.otherNiche)}`] : []),
+    "",
+    values.message.trim(),
+  ];
+  const subject = order ? `Order: ${serviceName}, ${order.label}` : `Enquiry: ${serviceName}`;
+  const body = lines.join("\n");
+  return { gmail: gmailComposeUrl(CONTACT.email, subject, body), mailto: mailtoUrl(CONTACT.email, subject, body) };
 }
