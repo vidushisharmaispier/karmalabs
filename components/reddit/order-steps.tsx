@@ -71,7 +71,7 @@ export function getOrderStops({
     {
       name: "We confirm",
       stage: "Review",
-      title: "We check it’s doable",
+      title: "We check if it’s doable",
       body: `Before you spend a dollar, we check the subreddit’s rules and match an aged niche account (up to ${maxAge} years). You get a clear YES, or a better high-intent spot.`,
       short: "We check the rules and match an aged niche account.",
       color: "var(--color-yellow)",

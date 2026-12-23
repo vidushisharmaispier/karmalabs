@@ -20,6 +20,7 @@ import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { formatPrice } from "@/lib/payments";
 import { BookOrderButton } from "@/components/reddit/book-order-button";
 import { OrderLine } from "@/components/reddit/order-line";
+import { TELEGRAM_URL } from "@/components/reddit/order-steps";
 import { StickyOrderButton } from "@/components/reddit/sticky-order-button";
 import { cn } from "@/lib/utils";
 
@@ -129,7 +130,7 @@ const FAQ = [
   {
     q: "Do you take bigger orders?",
     a: "Yes. Orders of 10 or more get a 10% bulk discount. Tell us the mix of posts and comments you need and we’ll put it together.",
-    link: { href: `/contact?service=${SERVICE_SLUG}`, label: "Ask about a bulk order" },
+    link: { href: TELEGRAM_URL, label: "Ask about a bulk order on Telegram" },
   },
 ];
 
@@ -652,9 +653,9 @@ export default function RedditPage() {
 
           <p className="mt-8 text-center text-white/60">
             Need a specific account age, niche or a bigger order?{" "}
-            <Link href={`/contact?service=${SERVICE_SLUG}`} className="font-bold text-white underline decoration-2 underline-offset-4 hover:decoration-yellow">
-              Contact us
-            </Link>
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-white underline decoration-2 underline-offset-4 hover:decoration-yellow">
+              Message us on Telegram
+            </a>
             .
           </p>
         </Container>
@@ -676,7 +677,12 @@ export default function RedditPage() {
                 <div className="px-5 pb-5 text-white/70">
                   <p>{f.a}</p>
                   {f.link && (
-                    <Link href={f.link.href} className="mt-3 inline-flex items-center gap-1.5 font-bold text-yellow underline decoration-2 underline-offset-4">
+                    <Link
+                      href={f.link.href}
+                      target={f.link.href.startsWith("http") ? "_blank" : undefined}
+                      rel={f.link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      className="mt-3 inline-flex items-center gap-1.5 font-bold text-yellow underline decoration-2 underline-offset-4"
+                    >
                       {f.link.label}
                       <ArrowRight className="size-4" strokeWidth={2.75} aria-hidden="true" />
                     </Link>

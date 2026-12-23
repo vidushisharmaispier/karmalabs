@@ -3,6 +3,8 @@ import "@fontsource/archivo-black/400.css";
 import "@fontsource-variable/inter/wght.css";
 import "@fontsource-variable/inter/wght-italic.css";
 import { Navbar } from "@/components/layout/navbar";
+import { RedditNavbar } from "@/components/layout/reddit-navbar";
+import { REDDIT_ONLY, SHOW_CHAT_WIDGET } from "@/data/navigation";
 import { FloatingContact } from "@/components/contact/floating-contact";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/providers";
@@ -47,13 +49,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <MotionProvider>
-          <Navbar />
+          {REDDIT_ONLY ? <RedditNavbar /> : <Navbar />}
           <main id="main" className="overflow-x-clip">
             {children}
           </main>
           <Footer />
           <ScrollMargins />
-          <FloatingContact />
+          {SHOW_CHAT_WIDGET && <FloatingContact />}
         </MotionProvider>
       </body>
     </html>

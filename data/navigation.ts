@@ -4,6 +4,24 @@ export type NavItem =
   | { label: string; href: string; menu?: undefined }
   | { label: string; href: string; menu: "solutions" | "products" };
 
+/**
+ * While true, the site shows only the Reddit pages: the menu and footer
+ * link to /reddit and /reddit/acc-preview, and the home page sends visitors
+ * to /reddit. The other pages still exist; set this to false to bring the
+ * full menu back.
+ */
+export const REDDIT_ONLY = true;
+
+/** The chat widget in the bottom-right corner. Off for now. */
+export const SHOW_CHAT_WIDGET = false;
+
+export const redditNav: { label: string; href: string }[] = [
+  { label: "Reddit marketing", href: "/reddit" },
+  { label: "How to order", href: "/reddit#how-to-order" },
+  { label: "Pricing", href: "/reddit#pricing" },
+  { label: "Our accounts", href: "/reddit/acc-preview" },
+];
+
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Solutions", href: "/solutions", menu: "solutions" },

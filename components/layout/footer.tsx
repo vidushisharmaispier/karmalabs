@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
-import { footerNav } from "@/data/navigation";
+import { footerNav, REDDIT_ONLY, redditNav } from "@/data/navigation";
 import { CONTACT, SITE } from "@/lib/constants";
+import { gmailComposeUrl } from "@/lib/email-links";
 
 function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
@@ -31,16 +32,18 @@ export function Footer() {
       <Container className="overflow-hidden py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" aria-label="Karma Labs home" className="inline-block rounded-md">
+            <Link href={REDDIT_ONLY ? "/reddit" : "/"} aria-label="Karma Labs home" className="inline-block rounded-md">
               <Logo inverted />
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/80">
-              Community marketing, intelligence and Telegram automation for businesses that grow where their customers talk.
+              {REDDIT_ONLY
+                ? "Reddit posts and comments from aged accounts with niche-specific history. One account, one brand mention."
+                : "Community marketing, intelligence and Telegram automation for businesses that grow where their customers talk."}
             </p>
             {(CONTACT.email || CONTACT.telegram) && (
               <div className="mt-6 space-y-1.5 text-sm font-semibold">
                 {CONTACT.email && (
-                  <a href={`mailto:${CONTACT.email}`} className="block text-white hover:text-yellow">
+                  <a href={gmailComposeUrl(CONTACT.email)} target="_blank" rel="noopener noreferrer" className="block text-white hover:text-yellow">
                     {CONTACT.email}
                   </a>
                 )}
@@ -57,11 +60,17 @@ export function Footer() {
               </div>
             )}
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
-            <Column title="Solutions" links={footerNav.solutions} />
-            <Column title="Products" links={footerNav.products} />
-            <Column title="Company" links={footerNav.company} />
-          </div>
+          {REDDIT_ONLY ? (
+            <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
+              <Column title="Reddit" links={redditNav} />
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
+              <Column title="Solutions" links={footerNav.solutions} />
+              <Column title="Products" links={footerNav.products} />
+              <Column title="Company" links={footerNav.company} />
+            </div>
+          )}
         </div>
 
         <p

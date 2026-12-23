@@ -4,8 +4,11 @@ import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ButtonLink } from "@/components/ui/button";
 import { AccountGallery } from "@/components/reddit/account-gallery";
+import { BookOrderButton } from "@/components/reddit/book-order-button";
+import { StickyOrderButton } from "@/components/reddit/sticky-order-button";
+import { getService } from "@/data/services";
 
-/* Hidden page: not linked from the menu or footer, and not indexed. */
+/* Linked from the Reddit menu; still kept out of search results. */
 export const metadata: Metadata = {
   title: "Reddit account preview",
   description: "A preview of the Reddit accounts Karma Labs uses for posts and comments.",
@@ -20,6 +23,12 @@ export default function RedditAccountPreviewPage() {
   const ages = accounts.map((a) => a.ageYears);
   const karma = accounts.map((a) => a.karma);
   const verified = accounts.filter((a) => a.trophies.includes("Verified Email")).length;
+  const plans = getService("reddit-comments-replies")?.pricing?.plans ?? [];
+  const order = {
+    commentPrice: plans.find((p) => p.id === "comments")?.price ?? 29,
+    postPrice: plans.find((p) => p.id === "posts")?.price ?? 39,
+    maxAge: Math.max(...ages),
+  };
   const range = (xs: number[]) => (Math.min(...xs) === Math.max(...xs) ? `${xs[0]}` : `${Math.min(...xs)}–${Math.max(...xs)}`);
 
   const summary = [
@@ -51,6 +60,13 @@ export default function RedditAccountPreviewPage() {
           ))}
         </dl>
 
+        <div id="acc-hero-cta" className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <BookOrderButton {...order} size="lg" label="Place an order" />
+          <ButtonLink href="/reddit#how-to-order" variant="secondary" size="lg">
+            How ordering works
+          </ButtonLink>
+        </div>
+
         <div className="mt-16 flex flex-col gap-3 border-t-2 border-white/10 pt-12 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-yellow px-3.5 py-1.5 text-eyebrow text-ink shadow-[3px_3px_0_0_#000]">
@@ -80,15 +96,14 @@ export default function RedditAccountPreviewPage() {
             <p className="mt-3 max-w-xl text-muted">Choose posts or comments and replies, or tell us what you need.</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/services/reddit-comments-replies#pricing" size="lg" arrow>
+            <BookOrderButton {...order} size="lg" label="Place an order" />
+            <ButtonLink href="/reddit#pricing" variant="secondary" size="lg">
               See Reddit pricing
-            </ButtonLink>
-            <ButtonLink href="/contact?service=reddit-comments-replies" variant="secondary" size="lg">
-              Contact us
             </ButtonLink>
           </div>
         </div>
       </Container>
+      <StickyOrderButton heroId="acc-hero-cta" order={order} fromPrice={Math.min(order.commentPrice, order.postPrice)} />
     </section>
   );
 }

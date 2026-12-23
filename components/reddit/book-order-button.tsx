@@ -23,6 +23,7 @@ export function BookOrderButton({
   variant = "primary",
   size = "md",
   className,
+  children,
 }: {
   /** e.g. { name: "One comment", price: 29 }. Leave out for a general booking. */
   plan?: { name: string; price: number };
@@ -33,6 +34,8 @@ export function BookOrderButton({
   variant?: "primary" | "secondary" | "dark";
   size?: "md" | "lg";
   className?: string;
+  /** Replaces the button's icon and label, e.g. for the sticky button. */
+  children?: React.ReactNode;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const stops = getOrderStops({ commentPrice, postPrice, maxAge });
@@ -70,9 +73,13 @@ export function BookOrderButton({
   return (
     <>
       <button type="button" onClick={() => dialogRef.current?.showModal()} className={buttonClasses({ variant, size, className })}>
-        <ClipboardCheck className="size-4" strokeWidth={2.5} aria-hidden="true" />
-        {label}
-        <ArrowRight className="size-4" strokeWidth={3} aria-hidden="true" />
+        {children ?? (
+          <>
+            <ClipboardCheck className="size-4" strokeWidth={2.5} aria-hidden="true" />
+            {label}
+            <ArrowRight className="size-4" strokeWidth={3} aria-hidden="true" />
+          </>
+        )}
       </button>
 
       <dialog
