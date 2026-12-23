@@ -38,13 +38,10 @@ const SKY = "text-[#8db8ff]";
 const SERVICE_SLUG = "reddit-comments-replies";
 
 /**
- * Prices on this page. They follow your BHW thread: a comment is $29, a
- * post is $39. The post's "Make a payment" button goes to checkout, which
- * charges the price in data/services.ts ($39, the same). Checkout charges
- * $49 for comments, so the comment card sends people to the contact form
- * until the two prices match.
+ * Prices come from data/services.ts (the "posts" and "comments" plans of
+ * Reddit Comments & Posts), the same place checkout reads them from, so the
+ * price on a card is always the price charged.
  */
-const COMMENT_PRICE = 29;
 const SHOWCASE_COUNT = 6;
 
 /* ------------------------------------------------------------------ */
@@ -294,7 +291,9 @@ function Ornament() {
 
 export default function RedditPage() {
   const service = getService(SERVICE_SLUG);
-  const postPrice = service?.pricing?.plans.find((p) => p.id === "posts")?.price ?? 39;
+  const plans = service?.pricing?.plans ?? [];
+  const postPrice = plans.find((p) => p.id === "posts")?.price ?? 39;
+  const commentPrice = plans.find((p) => p.id === "comments")?.price ?? 29;
 
   const byAge = [...redditAccounts].sort((a, b) => b.ageYears - a.ageYears);
   const showcase = byAge.slice(0, SHOWCASE_COUNT);
@@ -611,14 +610,12 @@ export default function RedditPage() {
                 Commenting
               </p>
               <h3 className="mt-3 flex flex-wrap items-baseline gap-x-3 font-display text-[1.9rem] leading-none tracking-[-0.02em]">
-                One comment <span className="text-[2.2rem] text-red">{formatPrice(COMMENT_PRICE)}</span>
+                One comment <span className="text-[2.2rem] text-red">{formatPrice(commentPrice)}</span>
               </h3>
               <p className="mt-4 text-muted">1 brand mention at the location of your choice.</p>
               <p className="mt-2 text-[0.95rem] text-muted">Best for answering “what should I use?” threads where buyers are already deciding.</p>
               <div className="mt-auto pt-8">
-                <ButtonLink href={`/contact?service=${SERVICE_SLUG}`} size="md" arrow className="w-full">
-                  Order a comment
-                </ButtonLink>
+                <PayButton paymentKey={paymentKey(SERVICE_SLUG, "comments")} serviceSlug={SERVICE_SLUG} />
               </div>
             </article>
 

@@ -208,7 +208,7 @@ export const services: Service[] = [
         {
           id: "comments",
           name: "Comments and replies",
-          price: 49,
+          price: 29,
           description: "Replies on your posts and contextual comments in relevant threads that mention your product.",
           features: ["Replies on your own posts", "Contextual comments in relevant threads", "Product mentioned where it fits"],
         },
