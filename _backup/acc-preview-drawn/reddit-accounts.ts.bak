@@ -1,0 +1,127 @@
+/**
+ * Accounts shown on the hidden /reddit/acc-preview page.
+ *
+ * Usernames are deliberately not stored here: the page hides them.
+ * Numbers come from each account's Reddit profile; update them here
+ * whenever you refresh the preview. To show a real screenshot instead of
+ * the drawn profile card, put the image in /public/reddit-accounts/ and
+ * set `screenshot` to its path, e.g. "/reddit-accounts/acc-01.png".
+ */
+
+export type AvatarTone = "teal" | "violet" | "orange" | "green" | "gold" | "slate" | "blue" | "pink";
+
+export interface RedditAccount {
+  /** Internal reference only, never shown. */
+  id: string;
+  /** Account age in whole years. Shown as "11+ Year Old". */
+  years: number;
+  karma: number;
+  contributions: number;
+  /** Number of communities the account is active in. */
+  activeIn?: number;
+  /** Achievements as listed on the profile. */
+  achievements: string[];
+  /** The "+N more" count after the listed achievements. */
+  moreAchievements?: number;
+  trophies?: string[];
+  avatar: AvatarTone;
+  screenshot?: string;
+}
+
+export const redditAccounts: RedditAccount[] = [
+  {
+    id: "acc-01",
+    years: 11,
+    karma: 45,
+    contributions: 36,
+    activeIn: 15,
+    achievements: ["Elder", "Joined Reddit", "Secured Account"],
+    trophies: ["11-Year Club", "Verified Email"],
+    avatar: "teal",
+    screenshot: "/reddit-accounts/reddit1.png",
+  },
+  {
+    id: "acc-02",
+    years: 9,
+    karma: 49,
+    contributions: 21,
+    achievements: ["100-Day Streak", "75-Day Streak", "30-Day Streak"],
+    moreAchievements: 18,
+    avatar: "orange",
+  },
+  {
+    id: "acc-03",
+    years: 7,
+    karma: 41,
+    contributions: 7,
+    achievements: ["Newcomer", "Detective Doggo", "Feed Finder"],
+    moreAchievements: 6,
+    trophies: ["Seven-Year Club", "Verified Email"],
+    avatar: "slate",
+  },
+  {
+    id: "acc-04",
+    years: 6,
+    karma: 50,
+    contributions: 25,
+    activeIn: 3,
+    achievements: ["Elder", "Joined Reddit"],
+    avatar: "violet",
+  },
+  {
+    id: "acc-05",
+    years: 6,
+    karma: 46,
+    contributions: 29,
+    activeIn: 10,
+    achievements: ["Elder", "Joined Reddit", "Secured Account"],
+    avatar: "green",
+  },
+  {
+    id: "acc-06",
+    years: 6,
+    karma: 43,
+    contributions: 19,
+    activeIn: 11,
+    achievements: [],
+    avatar: "gold",
+  },
+  {
+    id: "acc-07",
+    years: 6,
+    karma: 42,
+    contributions: 8,
+    activeIn: 4,
+    achievements: ["Elder", "Joined Reddit", "Secured Account"],
+    avatar: "pink",
+  },
+  {
+    id: "acc-08",
+    years: 6,
+    karma: 41,
+    contributions: 10,
+    achievements: ["Newcomer", "Banana Aficionado", "10-Day Streak"],
+    moreAchievements: 10,
+    avatar: "teal",
+  },
+  {
+    id: "acc-09",
+    years: 5,
+    karma: 48,
+    contributions: 20,
+    activeIn: 2,
+    achievements: ["Elder", "Joined Reddit", "Secured Account"],
+    trophies: ["Five-Year Club", "Verified Email"],
+    avatar: "blue",
+  },
+  {
+    id: "acc-10",
+    years: 5,
+    karma: 48,
+    contributions: 14,
+    activeIn: 5,
+    achievements: ["Hometown Hero", "Newcomer", "Banana Enthusiast"],
+    moreAchievements: 7,
+    avatar: "violet",
+  },
+];

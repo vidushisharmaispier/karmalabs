@@ -105,6 +105,14 @@ All copy for the seven services and products (hero, overview, problems, features
 
 To add a service: add an entry to `services`, a matching key to `SERVICE_LINKS`, and (optionally) a visual in `components/mockups/`.
 
+## Hidden page: Reddit account preview
+
+`/reddit/acc-preview` shows the Reddit accounts used for posts and comments: a profile screenshot on the left of each card, with a yellow "X+ Year Old" label, and the profile's karma, contributions, age, achievements and trophies on the right. It isn't linked from the menu or footer and is marked `noindex`, so share it by link.
+
+- Accounts live in `data/reddit-accounts.ts`; screenshots live in `public/reddit-accounts/`.
+- To add one: save a cropped profile screenshot (username blurred) in that folder and add an entry with its width and height.
+- Usernames are blurred and not shown. To show them with a "View on Reddit" link, set `SHOW_USERNAMES = true` and use unblurred screenshots.
+
 ## Design system: refined neobrutalism
 
 The original Karma Labs palette and type, calmed down for a premium, professional feel: warm cream paper, 2px ink outlines, small hard offset shadows (no blur, no gradients), plenty of white space, and Archivo Black headlines with an italic Inter accent line. Red, blue and yellow are used as accents (icon tiles, thin colour strips on cards, one highlighted word in the hero) rather than as full-colour blocks. Buttons rest on a small hard shadow, lift on hover and press flat on click. Tokens live in `app/globals.css` under `@theme`.

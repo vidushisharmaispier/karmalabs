@@ -1,0 +1,56 @@
+"use client";
+
+import { useState } from "react";
+import type { RedditAccount } from "@/data/reddit-accounts";
+import { cn } from "@/lib/utils";
+import { AccountCard } from "./account-card";
+
+const FILTERS = [
+  { id: "all", label: "All", test: () => true },
+  { id: "9", label: "9+ years", test: (a: RedditAccount) => a.years >= 9 },
+  { id: "6", label: "6–8 years", test: (a: RedditAccount) => a.years >= 6 && a.years <= 8 },
+  { id: "5", label: "5 years", test: (a: RedditAccount) => a.years === 5 },
+] as const;
+
+/** Age filter plus the grid of account cards. */
+export function AccountGallery({ accounts }: { accounts: RedditAccount[] }) {
+  const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
+  const active = FILTERS.find((f) => f.id === filter)!;
+  const shown = accounts.filter(active.test);
+
+  return (
+    <div>
+      <div role="radiogroup" aria-label="Filter accounts by age" className="flex flex-wrap gap-2.5">
+        {FILTERS.map((f) => {
+          const count = accounts.filter(f.test).length;
+          if (count === 0) return null;
+          const selected = f.id === filter;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => setFilter(f.id)}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-extrabold transition-colors",
+                selected ? "border-ink bg-yellow text-ink shadow-[3px_3px_0_0_#000]" : "border-white/20 text-white hover:border-white/50",
+              )}
+            >
+              {f.label}
+              <span className={cn("rounded-full px-1.5 text-xs", selected ? "bg-ink text-yellow" : "bg-white/10 text-white/80")}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <ul className="mt-14 grid gap-x-7 gap-y-14 lg:grid-cols-2">
+        {shown.map((a) => (
+          <li key={a.id} className="flex">
+            <AccountCard account={a} index={accounts.indexOf(a)} />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
