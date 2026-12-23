@@ -23,10 +23,10 @@ export default function RedditAccountPreviewPage() {
   const range = (xs: number[]) => (Math.min(...xs) === Math.max(...xs) ? `${xs[0]}` : `${Math.min(...xs)}–${Math.max(...xs)}`);
 
   const summary = [
-    { label: "Accounts", value: String(accounts.length) },
-    { label: "Reddit age", value: `${range(ages)} years` },
-    { label: "Karma", value: range(karma) },
-    { label: "Verified email", value: `${verified} of ${accounts.length}` },
+     { label: "Accounts", value: 1100 },
+  { label: "Reddit age", value: `${range(ages)} years` },
+  { label: "Karma", value: `${range([18, 5000])}+` },
+  { label: "Achievements Unlocked", value: "10+" },
   ];
 
   return (
