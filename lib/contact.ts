@@ -16,6 +16,13 @@ export interface ContactFormValues {
   otherNiche?: string;
   /** Plan key from a "Book an order" button, e.g. "reddit-comments-replies/comments". */
   plan?: string;
+  /**
+   * Telegram username from the chat widget. When this is present (even
+   * empty), an email OR a Telegram username is enough.
+   */
+  telegram?: string;
+  /** Page the message was sent from, e.g. "/reddit". */
+  page?: string;
 }
 
 export type ContactFormErrors = Partial<Record<keyof ContactFormValues, string>>;
@@ -43,12 +50,26 @@ export function validateField(field: keyof ContactFormValues, value: string): st
       return undefined;
     case "message":
       if (!v) return "Tell us a little about what you need.";
-      if (v.length < 20) return "Add a bit more detail (at least 20 characters).";
+      if (v.length < 10) return "Add a bit more detail (at least 10 characters).";
       if (v.length > 2000) return "Keep your message under 2,000 characters.";
       return undefined;
     default:
       return undefined;
   }
+}
+
+const TELEGRAM_PATTERN = /^@?[A-Za-z0-9_]{5,32}$/;
+
+export function validateTelegram(value: string): string | undefined {
+  const v = value.trim();
+  if (!TELEGRAM_PATTERN.test(v)) return "Enter a valid Telegram username, like @yourname.";
+  return undefined;
+}
+
+/** "@name" form of a Telegram username. */
+export function normalizeTelegram(value: string): string {
+  const v = value.trim();
+  return v ? (v.startsWith("@") ? v : `@${v}`) : "";
 }
 
 /** Checks the niche picks against the service's list. */
@@ -70,10 +91,25 @@ export function validateNiches(service: string, niches: string[], otherNiche = "
 
 export function validateForm(values: ContactFormValues): ContactFormErrors {
   const errors: ContactFormErrors = {};
+  const emailOrTelegram = values.telegram !== undefined;
   TEXT_FIELDS.forEach((field) => {
+    if (field === "email" && emailOrTelegram) return;
     const error = validateField(field, values[field]);
     if (error) errors[field] = error;
   });
+  if (emailOrTelegram) {
+    // Chat widget: one way to reply is enough.
+    const tg = (values.telegram ?? "").trim();
+    const email = values.email.trim();
+    if (!tg && !email) errors.email = "Enter your email or Telegram username.";
+    else if (tg) {
+      const error = validateTelegram(tg);
+      if (error) errors.telegram = error;
+    } else {
+      const error = validateField("email", email);
+      if (error) errors.email = error;
+    }
+  }
   if (values.niches !== undefined && !errors.service) {
     Object.assign(errors, validateNiches(values.service, values.niches, values.otherNiche));
   }

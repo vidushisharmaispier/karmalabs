@@ -12,8 +12,8 @@ export type NavItem =
  */
 export const REDDIT_ONLY = true;
 
-/** The chat widget in the bottom-right corner. Off for now. */
-export const SHOW_CHAT_WIDGET = false;
+/** The chat widget in the bottom-right corner. Messages go to the Telegram bot. */
+export const SHOW_CHAT_WIDGET = true;
 
 export const redditNav: { label: string; href: string }[] = [
   { label: "Reddit marketing", href: "/reddit" },

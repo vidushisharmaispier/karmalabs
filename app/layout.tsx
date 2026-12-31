@@ -9,6 +9,7 @@ import { FloatingContact } from "@/components/contact/floating-contact";
 import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/providers";
 import { ScrollMargins } from "@/components/motion/scroll-margins";
+import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <ScrollMargins />
           {SHOW_CHAT_WIDGET && <FloatingContact />}
         </MotionProvider>
+        <MicrosoftClarity />
       </body>
     </html>
   );
