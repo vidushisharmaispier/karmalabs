@@ -1,30 +1,19 @@
 /**
- * Loads the Telegram Ads accounts for /tgads/acc-preview from the n8n
- * webhook. Runs on the server only, so the key (TG_ADS_KEY) is never sent
- * to visitors. Only stock accounts (see STOCK_NAME_PREFIXES) are listed, with
- * their code, name and figures; account_id is never passed on.
+ * Loads the Telegram Ads accounts for /tgads/acc-preview from the accounts
+ * status API on your droplet (GET /api/tg-ads-accounts). Runs on the server
+ * only, so the key is never sent to visitors. The API already returns only
+ * your stock accounts, each with status "ready" or "borrowed".
  *
  * Env:
- *   TG_ADS_KEY           required: the webhook's x-api-key
- *   TG_ADS_ACCOUNTS_URL  optional: defaults to the ispier n8n webhook
+ *   TG_ADS_ACCOUNTS_URL  required: https://<your-domain>/api/tg-ads-accounts
+ *   TG_ADS_STATUS_KEY    the API key (falls back to TG_ADS_KEY, as the API does)
  *
- * Without TG_ADS_KEY the page falls back to the hand-written list in
+ * Without a URL or key the page falls back to the hand-written list in
  * data/tgads-accounts.ts.
  */
 
 import { tgAdsAccounts, type TgAdsRow } from "@/data/tgads-accounts";
 import { daysSince, parseAgeDays } from "@/lib/tgads-format";
-
-const DEFAULT_URL = "https://automate.ispier.com/webhook/tg-ads-accounts";
-
-/**
- * Only your stock accounts are listed: those whose name starts with one of
- * these (any case, so Tg_, tg_ and TG_ all count). Their status shows as Ready.
- */
-export const STOCK_NAME_PREFIXES = ["Tg_", "Acc-"];
-
-const isStock = (name?: string) =>
-  !!name && STOCK_NAME_PREFIXES.some((prefix) => name.trim().toLowerCase().startsWith(prefix.toLowerCase()));
 
 /** How often the page fetches fresh numbers, in seconds. */
 export const TGADS_REFRESH_SECONDS = 300;
@@ -85,7 +74,8 @@ function toRow(a: Raw): TgAdsRow | null {
     adsTotal: ads ? num(ads.total) : undefined,
     views: num(a.views),
     cpm: num(a.avg_cpm),
-    status: str(a.status) ?? "Ready",
+    // "ready" (available to rent) or "borrowed" (rented, reserved or in use)
+    status: str(a.status) ?? (a.available === false ? "borrowed" : "ready"),
     viewUrl: viewUrl && /^https?:\/\//i.test(viewUrl) ? viewUrl : undefined,
   };
 }
@@ -110,22 +100,25 @@ function manualRows(): TgAdsRow[] {
 }
 
 export async function loadTgAdsAccounts(): Promise<{ rows: TgAdsRow[]; source: TgAdsSource }> {
-  const key = process.env.TG_ADS_KEY;
-  if (!key) {
-    console.warn("[tgads] TG_ADS_KEY isn't set, so /tgads/acc-preview shows the list in data/tgads-accounts.ts.");
+  const url = process.env.TG_ADS_ACCOUNTS_URL;
+  const key = process.env.TG_ADS_STATUS_KEY || process.env.TG_ADS_KEY;
+  if (!url || !key) {
+    console.warn(
+      "[tgads] TG_ADS_ACCOUNTS_URL or the API key (TG_ADS_STATUS_KEY / TG_ADS_KEY) isn't set, so /tgads/acc-preview shows the list in data/tgads-accounts.ts.",
+    );
     return { rows: manualRows(), source: "manual" };
   }
 
   try {
-    const res = await fetch(process.env.TG_ADS_ACCOUNTS_URL || DEFAULT_URL, {
+    const res = await fetch(url, {
       headers: { "x-api-key": key, Accept: "application/json" },
       next: { revalidate: TGADS_REFRESH_SECONDS },
       signal: AbortSignal.timeout(15_000),
     });
     const text = await res.text();
-    // Debug: the webhook's full response, exactly as received (local dev only).
+    // Debug: the API's full response, exactly as received (local dev only).
     if (process.env.NODE_ENV !== "production") {
-      console.log(`[tgads] raw webhook response (HTTP ${res.status}):`);
+      console.log(`[tgads] raw API response (HTTP ${res.status}):`);
       console.log(text);
     }
     let parsed: unknown = null;
@@ -136,7 +129,7 @@ export async function loadTgAdsAccounts(): Promise<{ rows: TgAdsRow[]; source: T
     }
     const data = obj(parsed);
     if (!res.ok || !data || data.ok === false) {
-      console.error(`[tgads] Webhook answered ${res.status}: ${str(data?.error) ?? "no error message"}`);
+      console.error(`[tgads] Accounts API answered ${res.status}: ${str(data?.error) ?? "no error message"}`);
       return { rows: [], source: "error" };
     }
     const list = Array.isArray(data.accounts) ? data.accounts : [];
@@ -144,11 +137,10 @@ export async function loadTgAdsAccounts(): Promise<{ rows: TgAdsRow[]; source: T
       .map((a) => obj(a))
       .filter((a): a is Raw => !!a)
       .map(toRow)
-      .filter((r): r is TgAdsRow => !!r && isStock(r.name))
-      .map((r) => ({ ...r, status: "Ready" }));
+      .filter((r): r is TgAdsRow => !!r);
     return { rows, source: "webhook" };
   } catch (err) {
-    console.error("[tgads] Couldn't reach the webhook:", err instanceof Error ? err.message : err);
+    console.error("[tgads] Couldn't reach the accounts API:", err instanceof Error ? err.message : err);
     return { rows: [], source: "error" };
   }
 }

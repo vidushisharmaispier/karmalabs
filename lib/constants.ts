@@ -25,6 +25,12 @@ export const CONTACT = {
 } as const;
 
 /**
+ * The Telegram bot that rents out Telegram Ads accounts. The "Rent" button on
+ * /tgads/acc-preview opens it with the account code, as /start rent_<code>.
+ */
+export const TG_ADS_BOT = "KarmaLabsAdsBot";
+
+/**
  * Service routes and payment links.
  *
  * Replace each `payment` placeholder with the real checkout URL when the

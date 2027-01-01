@@ -7,12 +7,13 @@ import { AnimatePresence, m } from "framer-motion";
 import { ClipboardCheck, Menu, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { buttonClasses } from "@/components/ui/button";
-import { redditNav } from "@/data/navigation";
+import { redditNav, telegramNav } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 /**
  * The menu while the site is Reddit-only (REDDIT_ONLY in data/navigation.ts):
- * the Reddit page, its sections and the account preview, plus "Place an order".
+ * the Reddit page, its sections and the account preview, Telegram services,
+ * plus "Place an order" (the Telegram order form on the Telegram pages).
  */
 export function RedditNavbar() {
   const pathname = usePathname();
@@ -39,7 +40,9 @@ export function RedditNavbar() {
   const isCurrent = (href: string) => !href.includes("#") && pathname === href;
   const linkBase =
     "inline-flex h-10 items-center rounded-[10px] border-2 px-3 text-[0.875rem] font-extrabold text-ink transition-colors";
-  const orderHref = "/reddit#how-to-order";
+  const onTelegram = pathname.startsWith("/telegram-services");
+  const orderHref = onTelegram ? "/telegram-services#order" : "/reddit#how-to-order";
+  const navItems = [...redditNav, ...telegramNav];
 
   return (
     <>
@@ -56,7 +59,7 @@ export function RedditNavbar() {
 
           <nav aria-label="Main" className="hidden flex-1 justify-center lg:flex">
             <ul className="flex items-center gap-1">
-              {redditNav.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -108,7 +111,7 @@ export function RedditNavbar() {
             }}
           >
             <nav aria-label="Main" className="mx-auto flex max-w-[1200px] flex-col gap-1 px-5 py-4 sm:px-8">
-              {redditNav.map((item) => (
+              {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

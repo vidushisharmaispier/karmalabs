@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Container } from "@/components/ui/container";
-import { footerNav, REDDIT_ONLY, redditNav } from "@/data/navigation";
+import { footerNav, REDDIT_ONLY, redditNav, telegramNav } from "@/data/navigation";
 import { CONTACT, SITE } from "@/lib/constants";
 import { gmailComposeUrl } from "@/lib/email-links";
 
@@ -63,6 +63,7 @@ export function Footer() {
           {REDDIT_ONLY ? (
             <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">
               <Column title="Reddit" links={redditNav} />
+              <Column title="Telegram" links={telegramNav} />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-8">

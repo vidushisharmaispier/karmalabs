@@ -5,7 +5,7 @@ import { useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ExternalLink, Image as ImageIcon, Lock, Send, X } from "lucide-react";
 import type { TgAdsRow } from "@/data/tgads-accounts";
 import { ageText, formatMoney } from "@/lib/tgads-format";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT, TG_ADS_BOT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const MONO = "font-[family-name:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace]";
@@ -15,12 +15,28 @@ export type { TgAdsRow };
 
 const fmt = (v?: number) => (v === undefined ? "—" : new Intl.NumberFormat("en-US").format(v));
 
+const READY_WORDS = ["ready", "available", "in stock", "instock", "free"];
+
+/** True when the account can be rented now. */
+function isReady(status: string): boolean {
+  return READY_WORDS.includes(status.trim().toLowerCase());
+}
+
+/**
+ * Opens the ads bot with this account picked: the bot receives "/start rent_TG-01".
+ * Telegram allows letters, digits, _ and - in the value, up to 64 characters.
+ */
+function rentUrl(label: string): string {
+  const code = label.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 59);
+  return `https://t.me/${TG_ADS_BOT}${code ? `?start=rent_${code}` : ""}`;
+}
+
 /** Colour for a status, whatever wording the webhook uses. */
 function statusStyle(status: string): string {
   const s = status.trim().toLowerCase();
-  if (["ready", "available", "in stock", "instock", "free"].includes(s)) return "border-mint/60 bg-mint/15 text-mint";
+  if (READY_WORDS.includes(s)) return "border-mint/60 bg-mint/15 text-mint";
   if (["active", "running", "live"].includes(s)) return "border-[#2AABEE]/60 bg-[#2AABEE]/15 text-[#6cc8f5]";
-  if (["reserved", "pending", "paused", "on hold", "hold"].includes(s)) return "border-yellow/60 bg-yellow/15 text-yellow";
+  if (["borrowed", "reserved", "pending", "paused", "on hold", "hold"].includes(s)) return "border-yellow/60 bg-yellow/15 text-yellow";
   if (["sold", "banned", "blocked", "disabled", "inactive"].includes(s)) return "border-coral/60 bg-coral/15 text-coral";
   return "border-white/25 bg-white/10 text-white/80";
 }
@@ -196,6 +212,23 @@ export function TgAdsAccountsTable({ rows }: { rows: TgAdsRow[] }) {
       </button>
     ) : null;
 
+  const rentButton = (row: TgAdsRow, wide = false) =>
+    isReady(row.status) ? (
+      <a
+        href={rentUrl(row.label)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Rent ${row.label} on Telegram`}
+        className={cn(
+          "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[8px] border-2 border-ink bg-[#2AABEE] font-extrabold text-white shadow-[3px_3px_0_0_#000] transition-[transform,box-shadow] hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_0_#000] active:translate-x-px active:translate-y-px active:shadow-none",
+          wide ? "h-11 flex-1 px-4 text-[0.95rem]" : "px-3 py-1.5 text-[0.8rem]",
+        )}
+      >
+        <Send className={wide ? "size-4" : "size-3.5"} strokeWidth={2.5} aria-hidden="true" />
+        Rent
+      </a>
+    ) : null;
+
   const status = (row: TgAdsRow) => (
     <span className={cn(MONO, "inline-flex rounded-full border-2 px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-[0.08em]", statusStyle(row.status))}>
       {row.status}
@@ -241,7 +274,7 @@ export function TgAdsAccountsTable({ rows }: { rows: TgAdsRow[] }) {
                     Status
                   </th>
                   <th scope="col" className="px-5 py-3.5">
-                    <span className="sr-only">Details</span>
+                    <span className="sr-only">Rent and details</span>
                   </th>
                 </tr>
               </thead>
@@ -253,7 +286,7 @@ export function TgAdsAccountsTable({ rows }: { rows: TgAdsRow[] }) {
                         <span aria-hidden="true" className="h-7 w-11 shrink-0 rounded-[6px] border-2 border-ink bg-[radial-gradient(120%_90%_at_10%_0%,#4cc3ff,#2AABEE_40%,#1a6fa3)]" />
                         <span>
                           <span className={cn(MONO, "block whitespace-nowrap text-[0.95rem] font-bold tracking-[0.08em] text-white")}>{row.label}</span>
-                          {/* {row.name && <span className="mt-0.5 block max-w-[15rem] truncate text-[0.8rem] font-medium text-white/70" title={row.name}>{row.name}</span>} */}
+                          {row.name && <span className="mt-0.5 block max-w-[15rem] truncate text-[0.8rem] font-medium text-white/70" title={row.name}>{row.name}</span>}
                           {row.niches?.length ? <span className="block text-[0.78rem] text-white/50">{row.niches.join(", ")}</span> : null}
                         </span>
                       </span>
@@ -281,7 +314,12 @@ export function TgAdsAccountsTable({ rows }: { rows: TgAdsRow[] }) {
                     <td className={cn(MONO, "whitespace-nowrap px-5 py-4 text-right align-top text-[0.9rem] text-white/85")}>{fmt(row.views)}</td>
                     <td className={cn(MONO, "whitespace-nowrap px-5 py-4 text-right align-top text-[0.9rem] text-white/85")}>{formatMoney(row.cpm, row.currency)}</td>
                     <td className="px-5 py-4 align-top">{status(row)}</td>
-                    <td className="px-5 py-4 align-top">{shotButton(row)}</td>
+                    <td className="px-5 py-4 align-top">
+                      <span className="flex items-center justify-end gap-2">
+                        {rentButton(row)}
+                        {shotButton(row)}
+                      </span>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -330,7 +368,12 @@ export function TgAdsAccountsTable({ rows }: { rows: TgAdsRow[] }) {
                 <dd className="mt-0.5 text-white">{formatMoney(row.cpm, row.currency)}</dd>
               </div>
             </dl>
-            {(row.viewUrl || row.screenshot) && <div className="px-5 pb-4">{shotButton(row)}</div>}
+            {(isReady(row.status) || row.viewUrl || row.screenshot) && (
+              <div className="flex items-center gap-3 px-5 pb-4">
+                {rentButton(row, true)}
+                {shotButton(row)}
+              </div>
+            )}
           </li>
         ))}
       </ul>

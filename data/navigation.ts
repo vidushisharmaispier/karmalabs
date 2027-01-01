@@ -22,6 +22,9 @@ export const redditNav: { label: string; href: string }[] = [
   { label: "Our accounts", href: "/reddit/acc-preview" },
 ];
 
+/** Telegram pages in the menu and footer. */
+export const telegramNav: { label: string; href: string }[] = [{ label: "Telegram services", href: "/telegram-services" }];
+
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Solutions", href: "/solutions", menu: "solutions" },
@@ -43,6 +46,7 @@ export const footerNav = {
     { label: "TG-Ads", href: SERVICE_LINKS.tgAds.details },
     { label: "TG-Warmup", href: SERVICE_LINKS.tgWarmup.details },
     { label: "TG-Ads Extension", href: SERVICE_LINKS.tgAdsExtension.details },
+    { label: "Telegram services", href: "/telegram-services" },
     { label: "All products", href: "/products" },
   ],
   company: [

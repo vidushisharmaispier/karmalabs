@@ -53,6 +53,7 @@ export enum PaymentErrorCode {
   GATEWAY_UNAVAILABLE = "GATEWAY_UNAVAILABLE",
   GATEWAY_ERROR = "GATEWAY_ERROR",
   INTERNAL_ERROR = "INTERNAL_ERROR",
+  UNAUTHORIZED = "UNAUTHORIZED",
 }
 
 export const PAYMENT_METHOD_VALUES = new Set<string>(Object.values(PaymentMethod));

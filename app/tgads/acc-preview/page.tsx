@@ -44,7 +44,7 @@ function total(rows: TgAdsRow[], pick: (r: TgAdsRow) => number | undefined): str
 export default async function TgAdsAccountPreviewPage() {
   const { rows } = await loadTgAdsAccounts();
   const oldest = [...rows].filter((r) => r.ageDays !== undefined).sort((a, b) => (b.ageDays ?? 0) - (a.ageDays ?? 0))[0];
-console.log("===========rows",rows)
+
   const readout = [
     { label: "Accounts in stock", value: rows.length ? String(rows.length) : "—", color: "#2AABEE" },
     { label: "Oldest account", value: oldest ? ageText(oldest) : "—", color: "var(--color-yellow)" },
