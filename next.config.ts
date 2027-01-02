@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     "*.ngrok.io",
     "*.ngrok.app",
   ],
+
+  
   // Proflo is a separate app on its own server. karmalabs.cc/proflo sends visitors there.
   async redirects() {
     return [
