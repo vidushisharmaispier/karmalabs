@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/footer";
 import { MotionProvider } from "@/components/motion/providers";
 import { ScrollMargins } from "@/components/motion/scroll-margins";
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
+import { VercelAnalytics } from "@/components/analytics/vercel-analytics";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
 
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {SHOW_CHAT_WIDGET && <FloatingContact />}
         </MotionProvider>
         <MicrosoftClarity />
+        <VercelAnalytics />
       </body>
     </html>
   );
